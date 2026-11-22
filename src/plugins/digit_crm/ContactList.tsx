@@ -19,7 +19,7 @@ import { Avatar, Pill } from "@/components/enterprise/kit/RecordFrame";
 import { Composer, type ComposerMode } from "@/components/enterprise/kit/RecordTimeline";
 import { KpiRow, type KpiItem } from "@/components/enterprise/kit/templates";
 import { CrmFrame } from "./CrmApp";
-import { crmRules } from "./salesDesk";
+import { crmRules } from "./salesDeskData";
 import { CALL_OUTCOMES, logActivity, WA_TEMPLATES } from "./leadDesk";
 import { CONTACT_REL_HUE, CONTACT_REL_LABEL, CONTACT_REL_ORDER, contactRows, contactStrip, idleDays, type ContactRow, type Consent } from "./contactDesk";
 import { ago, dueText, m, OwnerTag, personLabel, sar, tx } from "./CrmRecordParts";

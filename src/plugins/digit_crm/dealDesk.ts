@@ -7,7 +7,7 @@
  *  - summary: value, probability (stage default unless overridden), weighted, close (red when past), forecast category
  *  - products: net total = deal value unless the value was typed by hand («القيمة يدوية»); VAT from the company's sales template
  *  - buying committee: CRM Contacts rows carry custom_role (decision / influencer / user / finance)
- *  - documents chain amounts need the finance permission (salesDesk.canSeeFinance)
+ *  - documents chain amounts need the finance permission (salesDeskData.canSeeFinance)
  */
 import { adapter, type Doc } from "@/lib/adapter";
 import { scopedList } from "@/lib/scope";
@@ -15,7 +15,7 @@ import { canUseCrm, isManager, OPEN_TASK } from "./wf01";
 import { dealStages, dealStatusType, dealValue, moveDeal, scopedDeals } from "./wf02";
 import { handoffCompany, quotationsOf } from "./wf03";
 import { FORECAST_CATS } from "./wf05";
-import { canSeeFinance, crmRules } from "./salesDesk";
+import { canSeeFinance, crmRules } from "./salesDeskData";
 import { leadRules, STAGE_NEED_LABEL, type StageNeed } from "./leadRules";
 import { lastActivityAt, type Msg, type Res } from "./leadDesk";
 

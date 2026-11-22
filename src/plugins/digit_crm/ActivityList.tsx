@@ -2,7 +2,7 @@
  * Owner notes C-07 activities, tasks, meetings and calls (/digit-crm/activities) on the Enterprise RecordList — the same
  * style as the lead list: saved-view tabs per kind and time, chips, type icon tiles, overdue red / today amber rows, owner
  * avatars, a calendar view coloured by type, bulk reschedule (tasks) and the shared quick view. Rows come only from
- * activityDesk.activityRows; task writes go through wf01 / salesDesk.
+ * activityDesk.activityRows; task writes go through wf01 / salesDeskData.
  */
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { leadTitle } from "./leadDesk";
@@ -18,7 +18,7 @@ import { KpiRow, type KpiItem } from "@/components/enterprise/kit/templates";
 import { CrmFrame, TaskDialog } from "./CrmApp";
 import { DeptPanel } from "./Workspace";
 import { completeTask } from "./wf01";
-import { bulkReschedule, shiftDue } from "./salesDesk";
+import { bulkReschedule, shiftDue } from "./salesDeskData";
 import { ACT_HUE, ACT_ICON, ACT_KINDS, ACT_LABEL, activityRows, activityStrip, BUCKET_LABEL, BUCKET_TONE, ACT_BUCKETS, type ActKind, type ActRow } from "./activityDesk";
 import { OwnerTag, personLabel, tx } from "./CrmRecordParts";
 import { LEAD_HUE_VAR } from "./leadCard";

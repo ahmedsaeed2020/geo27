@@ -1,11 +1,11 @@
 /**
  * Owner notes C-01 / C-02 / C-03 read models for CRM Home «لوحة علاقات العملاء», «عملي اليوم» and «منضدة المدير».
  * Every figure is computed at render time from the same scoped rows the lists and boards read (scopedDeals / scopedLeads,
- * activityDesk.activityRows, salesDesk.pipelineStages / targetPosition, wf05.forecastView / managerExceptions,
+ * activityDesk.activityRows, salesDeskData.pipelineStages / targetPosition, wf05.forecastView / managerExceptions,
  * wf09.teamPerformance / actionQueue), so a card and its drill always show the same records. Read-only.
  */
 import { activityRows, ACT_KINDS, type ActKind, type ActRow } from "./activityDesk";
-import { pipelineStages, targetPosition, type TargetPos } from "./salesDesk";
+import { pipelineStages, targetPosition, type TargetPos } from "./salesDeskData";
 import { dealsMoney, dealFlags, forecastView, managerExceptions } from "./wf05";
 import { teamPerformance } from "./wf09";
 import { dealStatusType, dealValue, isOpenDeal, scopedDeals } from "./wf02";

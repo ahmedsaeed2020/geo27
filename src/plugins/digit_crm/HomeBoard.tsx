@@ -22,7 +22,7 @@ import { ACT_HUE, ACT_LABEL, BUCKET_LABEL, BUCKET_TONE, type ActKind } from "./a
 import { activityVolume, forecastPosition, forecastTrend, homeExceptions, homeFigures, leaders, pipelineByStage, teamCards, todayTimeline, doneToday, type Change } from "./homeDesk";
 import { actionQueue, type QueueItem } from "./wf09";
 import { completeTask } from "./wf01";
-import { bulkReschedule, shiftDue } from "./salesDesk";
+import { bulkReschedule, shiftDue } from "./salesDeskData";
 import { REASON_AR } from "./SalesDesk";
 import { dueText, personLabel, sar, stageLabelOf, tx } from "./CrmRecordParts";
 import { KindTile } from "./activityTile";

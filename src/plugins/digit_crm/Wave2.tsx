@@ -14,7 +14,7 @@ import { accountHealth } from "./wf05";
 import { actionQueue, type QueueItem } from "./wf09";
 import { indexQuery } from "@/lib/catalog";
 import { CompanyChangeLog, FinanceTabs, FocusNowCard, OpenDealsCard, PaymentScoreBlock, PipelineBoard, StageTotalsCard, WinFunnelCard } from "./SalesDesk";
-import { canSeeFinance } from "./salesDesk";
+import { canSeeFinance } from "./salesDeskData";
 import { ContextStrip } from "@/components/enterprise/kit/templates";
 import { DistributionBar } from "@/components/enterprise/kit/DistributionBar";
 import { CountRow, FactGrid } from "@/components/enterprise/RecordProfile";

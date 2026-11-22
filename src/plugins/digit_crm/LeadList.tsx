@@ -24,7 +24,7 @@ import { Composer, type ComposerMode } from "@/components/enterprise/kit/RecordT
 import type { StageCard } from "@/components/enterprise/kit/StageBoard";
 import { CrmFrame } from "./CrmApp";
 import { crmUsers, isManager, userLabel } from "./wf01";
-import { crmRules } from "./salesDesk";
+import { crmRules } from "./salesDeskData";
 import { leadRules } from "./leadRules";
 import {
   bulkCampaign, bulkOwner, bulkSend, bulkStatus, CALL_OUTCOMES, LEAD_STATUS_AR, LEAD_STATUS_HUE, LEAD_STATUS_ORDER, leadRows, leadsCsv, leadStrip, leadViewTest, logActivity, mergeLeads,

@@ -1,7 +1,7 @@
 /**
  * DIGIT CRM C1–C3 screens (owner 2026-11-17) drawn only with Enterprise components (StageBoard, Funnel, QueueSplit,
  * RemainingRing, UpcomingList, SelectionBar, FocusList, StageProgress, InvoiceStatusSection, PartyScoreCard, ChangeLog).
- * Figures come from salesDesk.ts; writes go through the existing CRM functions (moveDeal, completeTask, createTask,
+ * Figures come from salesDeskData.ts; writes go through the existing CRM functions (moveDeal, completeTask, createTask,
  * rescheduleTask) and the new createDealTask / saveCrmRules. No message is sent anywhere (sandbox only).
  */
 import { Link } from "@tanstack/react-router";
@@ -35,7 +35,7 @@ import { actionQueue, type QueueItem } from "./wf09";
 import {
   boardCheck, bulkReschedule, canSeeFinance, createDealTask, crmRules, focusNow, localDay, openDealStages, pipelineStages, RULE_DEFAULTS, saveCrmRules, shiftDue,
   stageLogEntries, targetPosition, upcomingWork, winFunnel, type DealView, type FocusItem,
-} from "./salesDesk";
+} from "./salesDeskData";
 
 const tx = (ar: boolean, en: string, a: string) => (ar ? a : en);
 /** «يوم» · «يومين» · «3 أيام» · «11 يومًا» */

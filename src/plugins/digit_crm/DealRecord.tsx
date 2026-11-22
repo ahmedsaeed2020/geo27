@@ -20,7 +20,7 @@ import { CrmFrame } from "./CrmApp";
 import { crmUsers, isManager, OPEN_TASK, userLabel } from "./wf01";
 import { createCustomerFromDeal, customerForDeal, dealStages, dealStatusType, scopedDeals } from "./wf02";
 import { createQuotation, quotationsOf } from "./wf03";
-import { canSeeFinance } from "./salesDesk";
+import { canSeeFinance } from "./salesDeskData";
 import { leadRules, PIPELINE_AR, type StageNeed } from "./leadRules";
 import { filesOf, followersOf, stageDays, toggleFollow, type Msg } from "./leadDesk";
 import {

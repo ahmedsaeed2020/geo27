@@ -2,7 +2,7 @@
  * Owner notes C-07 activities read model (/digit-crm/activities): tasks, calls and notes (wf02.activities, same
  * visibility) plus meetings (Event with a CRM participant) and e-mail / WhatsApp messages (Communication on a lead or
  * deal), each with its kind, linked record, owner, status and time bucket (overdue / today / upcoming / done / logged).
- * Read-only; the list, its strip, KPIs and calendar read these rows. Rescheduling goes through salesDesk.bulkReschedule.
+ * Read-only; the list, its strip, KPIs and calendar read these rows. Rescheduling goes through salesDeskData.bulkReschedule.
  */
 import { adapter, type Doc } from "@/lib/adapter";
 import { scopedList } from "@/lib/scope";

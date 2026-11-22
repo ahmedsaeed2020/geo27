@@ -15,7 +15,7 @@ import { ADMIN } from "@/lib/session";
 import { assignLead, bucketOf, canUseCrm, crmUsers, isManager, isOpenLead, OPEN_TASK, parseDue, scopedLeads, toDatetime, userLabel } from "./wf01";
 import { duplicatesOf, leadTasks, normEmail, normPhone, qualification, scoreLead, type Factor } from "./wf05";
 import { leadRules, SOURCE_AR, type LeadRules } from "./leadRules";
-import { crmRules } from "./salesDesk";
+import { crmRules } from "./salesDeskData";
 
 export type Msg = readonly [string, string];
 export type Res<T = { name: string }> = ({ ok: true } & T) | { ok: false; error: Msg; errors?: Record<string, Msg> | undefined };
