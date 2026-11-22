@@ -1,0 +1,12 @@
+---
+description: GeoInTime / Digit project rules
+alwaysApply: true
+---
+- Read AGENTS.md and roadmap.md before any change; they record every architecture decision.
+- Stack: TanStack Start + Vite + Tailwind + Supabase. Production runs on the Hostinger VPS at /var/www/geointime via pm2 (process: geointime).
+- Build for VPS only with: NITRO_PRESET=node-server npm run build (without it the server is not created and nginx returns 502).
+- Do not change the database schema, RLS policies or auth flow unless the task asks for it explicitly.
+- Landing (/ , /en, /s, /e) leads go through submitLead into the CRM; never bypass the server functions.
+- Keep Arabic (RTL) and English in parity for every change.
+- Before every commit: npm run lint && npm test && the node-server build must pass.
+- Small commits with clear messages; never force-push.
