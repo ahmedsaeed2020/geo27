@@ -1,388 +1,388 @@
 {
   "modules-crm": {
-    "background": "/__l5e/assets-v1/b4785e60-e496-4b13-9e48-949da8feba34/modules-crm-background.jpg",
-    "body": "/__l5e/assets-v1/72822574-b560-467f-a3ed-2a97e9a52086/digit-client-workstations.jpg",
+    "background": "/media/b4785e60-e496-4b13-9e48-949da8feba34/modules-crm-background.jpg",
+    "body": "/media/72822574-b560-467f-a3ed-2a97e9a52086/digit-client-workstations.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 502,
     "photographicBody": true
   },
   "modules-hr-payroll": {
-    "background": "/__l5e/assets-v1/a2a1cfb4-7e1a-4cb2-8363-d0e742be8e48/modules-hr-payroll-background.jpg",
-    "body": "/__l5e/assets-v1/b954bed2-031c-4956-963f-bdd425e3b86a/digit-hr-records.jpg",
+    "background": "/media/a2a1cfb4-7e1a-4cb2-8363-d0e742be8e48/modules-hr-payroll-background.jpg",
+    "body": "/media/b954bed2-031c-4956-963f-bdd425e3b86a/digit-hr-records.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 574,
     "photographicBody": true
   },
   "modules-inventory": {
-    "background": "/__l5e/assets-v1/0c699104-a41b-43ec-8f61-5842a98e613a/modules-inventory-background.jpg",
-    "body": "/__l5e/assets-v1/4ad4c0b5-7a2b-4491-a593-9f27f7c68a19/digit-warehouse-operations.jpg",
+    "background": "/media/0c699104-a41b-43ec-8f61-5842a98e613a/modules-inventory-background.jpg",
+    "body": "/media/4ad4c0b5-7a2b-4491-a593-9f27f7c68a19/digit-warehouse-operations.jpg",
     "bodyWidth": 538,
     "bodyHeight": 976,
     "photographicBody": true
   },
   "home": {
-    "background": "/__l5e/assets-v1/feb8fccd-4306-4f81-b71b-c515400defcb/home-background.jpg",
-    "body": "/__l5e/assets-v1/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
+    "background": "/media/feb8fccd-4306-4f81-b71b-c515400defcb/home-background.jpg",
+    "body": "/media/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 512,
     "photographicBody": true
   },
   "modules-accounting": {
-    "background": "/__l5e/assets-v1/c8c4eecb-a5a1-44a8-bd4e-6de233fb5324/modules-accounting-background.jpg",
-    "body": "/__l5e/assets-v1/60fe460a-4669-426d-bf5f-19206f3b6494/digit-finance-trace.jpg",
+    "background": "/media/c8c4eecb-a5a1-44a8-bd4e-6de233fb5324/modules-accounting-background.jpg",
+    "body": "/media/60fe460a-4669-426d-bf5f-19206f3b6494/digit-finance-trace.jpg",
     "bodyWidth": 684,
     "bodyHeight": 708,
     "photographicBody": true
   },
   "modules-e-invoicing-zatca": {
-    "background": "/__l5e/assets-v1/fff93bbb-b56f-485f-b355-298afb49c28b/modules-e-invoicing-zatca-background.jpg",
-    "body": "/__l5e/assets-v1/d27e1634-b121-4e4a-aaff-79318161fc53/modules-e-invoicing-zatca-body.jpg"
+    "background": "/media/fff93bbb-b56f-485f-b355-298afb49c28b/modules-e-invoicing-zatca-background.jpg",
+    "body": "/media/d27e1634-b121-4e4a-aaff-79318161fc53/modules-e-invoicing-zatca-body.jpg"
   },
   "modules-purchasing": {
-    "background": "/__l5e/assets-v1/992bfee6-9fd9-435d-b302-aa8f8db93863/modules-purchasing-background.jpg",
-    "body": "/__l5e/assets-v1/97099a16-aae2-484d-a92a-4fea56d23dbc/digit-procurement-comparison.jpg",
+    "background": "/media/992bfee6-9fd9-435d-b302-aa8f8db93863/modules-purchasing-background.jpg",
+    "body": "/media/97099a16-aae2-484d-a92a-4fea56d23dbc/digit-procurement-comparison.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 543,
     "photographicBody": true
   },
   "modules-sales": {
-    "background": "/__l5e/assets-v1/c14abf24-7378-4a2f-90a6-15fa739f9ea2/modules-sales-background.jpg",
-    "body": "/__l5e/assets-v1/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
+    "background": "/media/c14abf24-7378-4a2f-90a6-15fa739f9ea2/modules-sales-background.jpg",
+    "body": "/media/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 512,
     "photographicBody": true
   },
   "modules-reports": {
-    "background": "/__l5e/assets-v1/6ae3a216-5f1e-4f39-9d14-b228e1e3f8cc/modules-reports-background.jpg",
-    "body": "/__l5e/assets-v1/fda72cd0-73bb-44c3-aa36-f760d90e2008/digit-financial-report.jpg",
+    "background": "/media/6ae3a216-5f1e-4f39-9d14-b228e1e3f8cc/modules-reports-background.jpg",
+    "body": "/media/fda72cd0-73bb-44c3-aa36-f760d90e2008/digit-financial-report.jpg",
     "bodyWidth": 768,
     "bodyHeight": 1045,
     "photographicBody": true
   },
   "modules-manufacturing": {
-    "background": "/__l5e/assets-v1/1af1e618-66ac-4a5c-a344-d8951323a3fc/modules-manufacturing-background.jpg",
-    "body": "/__l5e/assets-v1/7c0a9366-ac4b-4622-bcbf-0f949551464f/digit-quality-inspection.jpg",
+    "background": "/media/1af1e618-66ac-4a5c-a344-d8951323a3fc/modules-manufacturing-background.jpg",
+    "body": "/media/7c0a9366-ac4b-4622-bcbf-0f949551464f/digit-quality-inspection.jpg",
     "bodyWidth": 896,
     "bodyHeight": 564,
     "photographicBody": true
   },
   "modules-projects": {
-    "background": "/__l5e/assets-v1/38be4f6a-3a95-42a2-966c-107ffac4a370/modules-projects-background.jpg",
-    "body": "/__l5e/assets-v1/e0f0baed-2f5b-4fea-ae09-0e4aa94b7e55/digit-project_cost_review.jpg",
+    "background": "/media/38be4f6a-3a95-42a2-966c-107ffac4a370/modules-projects-background.jpg",
+    "body": "/media/e0f0baed-2f5b-4fea-ae09-0e4aa94b7e55/digit-project_cost_review.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 360,
     "photographicBody": true
   },
   "modules-fixed-assets": {
-    "background": "/__l5e/assets-v1/e824207f-2703-4d8c-a8d7-9589e0cdf039/modules-fixed-assets-background.jpg",
-    "body": "/__l5e/assets-v1/57156ac5-2745-47a2-8e2d-4b1cd03dd50f/modules-fixed-assets-body.jpg"
+    "background": "/media/e824207f-2703-4d8c-a8d7-9589e0cdf039/modules-fixed-assets-background.jpg",
+    "body": "/media/57156ac5-2745-47a2-8e2d-4b1cd03dd50f/modules-fixed-assets-body.jpg"
   },
   "modules-contracting": {
-    "background": "/__l5e/assets-v1/3e992b29-ae98-46e4-a009-40269bb65f7e/modules-contracting-background.jpg",
-    "body": "/__l5e/assets-v1/ac5460ba-829b-4a92-b124-a92d2e007834/digit-construction-office.jpg",
+    "background": "/media/3e992b29-ae98-46e4-a009-40269bb65f7e/modules-contracting-background.jpg",
+    "body": "/media/ac5460ba-829b-4a92-b124-a92d2e007834/digit-construction-office.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 481,
     "photographicBody": true
   },
   "industries-distribution": {
-    "background": "/__l5e/assets-v1/47069e9a-89d1-4c8f-9d95-e431e75f8d35/industries-distribution-background.jpg",
-    "body": "/__l5e/assets-v1/4ad4c0b5-7a2b-4491-a593-9f27f7c68a19/digit-warehouse-operations.jpg",
+    "background": "/media/47069e9a-89d1-4c8f-9d95-e431e75f8d35/industries-distribution-background.jpg",
+    "body": "/media/4ad4c0b5-7a2b-4491-a593-9f27f7c68a19/digit-warehouse-operations.jpg",
     "bodyWidth": 538,
     "bodyHeight": 976,
     "photographicBody": true
   },
   "industries-real-estate-2": {
-    "background": "/__l5e/assets-v1/66f19729-aa94-452f-a229-7be1c4dddeca/industries-real-estate-2-background.jpg",
-    "body": "/__l5e/assets-v1/d9b0bb02-3639-4b4d-89cf-8413a7b18551/industries-real-estate-2-body.jpg"
+    "background": "/media/66f19729-aa94-452f-a229-7be1c4dddeca/industries-real-estate-2-background.jpg",
+    "body": "/media/d9b0bb02-3639-4b4d-89cf-8413a7b18551/industries-real-estate-2-body.jpg"
   },
   "industries-education": {
-    "background": "/__l5e/assets-v1/0439eaab-6100-40dc-9df4-f219991a330b/industries-education-background.jpg",
-    "body": "/__l5e/assets-v1/9ff93df1-ec51-43e0-aaca-35f8a7983998/digit-education-communication.jpg",
+    "background": "/media/0439eaab-6100-40dc-9df4-f219991a330b/industries-education-background.jpg",
+    "body": "/media/9ff93df1-ec51-43e0-aaca-35f8a7983998/digit-education-communication.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 953,
     "photographicBody": true
   },
   "industries-healthcare": {
-    "background": "/__l5e/assets-v1/cb0249b8-5f45-4d1b-9683-1aa72ce15f08/industries-healthcare-background.jpg",
-    "body": "/__l5e/assets-v1/7f32b6c2-2a92-4c42-ac09-2b0adba9b1c0/digit-clinic-care.jpg",
+    "background": "/media/cb0249b8-5f45-4d1b-9683-1aa72ce15f08/industries-healthcare-background.jpg",
+    "body": "/media/7f32b6c2-2a92-4c42-ac09-2b0adba9b1c0/digit-clinic-care.jpg",
     "bodyWidth": 686,
     "bodyHeight": 512,
     "photographicBody": true
   },
   "modules-pos": {
-    "background": "/__l5e/assets-v1/331cafd9-d9b7-49bc-8430-30df0c709af7/modules-pos-background.jpg",
-    "body": "/__l5e/assets-v1/99ddd6d0-6307-4217-8293-0938aab9f6fe/digit-retail-counter.jpg",
+    "background": "/media/331cafd9-d9b7-49bc-8430-30df0c709af7/modules-pos-background.jpg",
+    "body": "/media/99ddd6d0-6307-4217-8293-0938aab9f6fe/digit-retail-counter.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 522,
     "photographicBody": true
   },
   "industries-manufacturing-industry": {
-    "background": "/__l5e/assets-v1/edf05095-5a27-4c28-9600-149e06e04a59/industries-manufacturing-industry-background.jpg",
-    "body": "/__l5e/assets-v1/35964bed-6a93-44e7-8ad0-2d4336880cd9/digit-factory-supervision.jpg",
+    "background": "/media/edf05095-5a27-4c28-9600-149e06e04a59/industries-manufacturing-industry-background.jpg",
+    "body": "/media/35964bed-6a93-44e7-8ad0-2d4336880cd9/digit-factory-supervision.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 635,
     "photographicBody": true
   },
   "industries-professional-services": {
-    "background": "/__l5e/assets-v1/02eeb93d-8c73-4024-adb4-d4748aa9d5d2/industries-professional-services-background.jpg",
-    "body": "/__l5e/assets-v1/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
+    "background": "/media/02eeb93d-8c73-4024-adb4-d4748aa9d5d2/industries-professional-services-background.jpg",
+    "body": "/media/236e520e-fe46-4c35-a75d-8f91a832fd76/digit-customer-meeting.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 512,
     "photographicBody": true
   },
   "industries-contracting-industry": {
-    "background": "/__l5e/assets-v1/16128be0-8c3d-455a-81ac-fa6e1c49462b/industries-contracting-industry-background.jpg",
-    "body": "/__l5e/assets-v1/ac5460ba-829b-4a92-b124-a92d2e007834/digit-construction-office.jpg",
+    "background": "/media/16128be0-8c3d-455a-81ac-fa6e1c49462b/industries-contracting-industry-background.jpg",
+    "body": "/media/ac5460ba-829b-4a92-b124-a92d2e007834/digit-construction-office.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 481,
     "photographicBody": true
   },
   "industries-retail": {
-    "background": "/__l5e/assets-v1/5a5471a3-721d-4e52-8464-f43cb0626e42/industries-retail-background.jpg",
-    "body": "/__l5e/assets-v1/99ddd6d0-6307-4217-8293-0938aab9f6fe/digit-retail-counter.jpg",
+    "background": "/media/5a5471a3-721d-4e52-8464-f43cb0626e42/industries-retail-background.jpg",
+    "body": "/media/99ddd6d0-6307-4217-8293-0938aab9f6fe/digit-retail-counter.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 522,
     "photographicBody": true
   },
   "pos-solutions-furniture": {
-    "background": "/__l5e/assets-v1/5ff67d28-d941-4436-adfb-9028e0c1024c/pos-solutions-furniture-background.jpg",
-    "body": "/__l5e/assets-v1/b0657bd6-b24d-4338-92df-b49091f5dfaf/pos-solutions-furniture-body.jpg"
+    "background": "/media/5ff67d28-d941-4436-adfb-9028e0c1024c/pos-solutions-furniture-background.jpg",
+    "body": "/media/b0657bd6-b24d-4338-92df-b49091f5dfaf/pos-solutions-furniture-body.jpg"
   },
   "pos-solutions-mobile-shops": {
-    "background": "/__l5e/assets-v1/90aad3f2-f929-4313-b531-db2aa30dc2a0/pos-solutions-mobile-shops-background.jpg",
-    "body": "/__l5e/assets-v1/bab6ab2f-437f-43f1-a765-3cb8be7e27d5/digit-mobile-serial.jpg",
+    "background": "/media/90aad3f2-f929-4313-b531-db2aa30dc2a0/pos-solutions-mobile-shops-background.jpg",
+    "body": "/media/bab6ab2f-437f-43f1-a765-3cb8be7e27d5/digit-mobile-serial.jpg",
     "bodyWidth": 512,
     "bodyHeight": 236,
     "photographicBody": true
   },
   "pos-solutions-salons": {
-    "background": "/__l5e/assets-v1/72b8d2e6-c0ca-421f-9c8e-a67b77f9b3af/pos-solutions-salons-background.jpg",
-    "body": "/__l5e/assets-v1/c4acbdc8-51b0-4f50-a78e-e6830c20a30d/pos-solutions-salons-body.jpg"
+    "background": "/media/72b8d2e6-c0ca-421f-9c8e-a67b77f9b3af/pos-solutions-salons-background.jpg",
+    "body": "/media/c4acbdc8-51b0-4f50-a78e-e6830c20a30d/pos-solutions-salons-body.jpg"
   },
   "pos-solutions-electrical-appliances": {
-    "background": "/__l5e/assets-v1/d845c499-e84e-4ac5-b9c1-7d1e8d05dc49/pos-solutions-electrical-appliances-background.jpg",
-    "body": "/__l5e/assets-v1/c178167b-3f94-4792-96fb-e24368f01439/pos-solutions-electrical-appliances-body.jpg"
+    "background": "/media/d845c499-e84e-4ac5-b9c1-7d1e8d05dc49/pos-solutions-electrical-appliances-background.jpg",
+    "body": "/media/c178167b-3f94-4792-96fb-e24368f01439/pos-solutions-electrical-appliances-body.jpg"
   },
   "pos-solutions-florist": {
-    "background": "/__l5e/assets-v1/8f97e8f1-3993-46c6-ae60-587f8b0cd8d2/pos-solutions-florist-background.jpg",
-    "body": "/__l5e/assets-v1/c9588b90-509b-4786-be04-e9dd2318e137/pos-solutions-florist-body.jpg"
+    "background": "/media/8f97e8f1-3993-46c6-ae60-587f8b0cd8d2/pos-solutions-florist-background.jpg",
+    "body": "/media/c9588b90-509b-4786-be04-e9dd2318e137/pos-solutions-florist-body.jpg"
   },
   "pos-solutions-optical": {
-    "background": "/__l5e/assets-v1/52164a85-d231-4709-92b7-55921c45c68c/pos-solutions-optical-background.jpg",
-    "body": "/__l5e/assets-v1/73d25f23-806f-4c23-b32b-6968b272efb7/digit-optical-retail.jpg",
+    "background": "/media/52164a85-d231-4709-92b7-55921c45c68c/pos-solutions-optical-background.jpg",
+    "body": "/media/73d25f23-806f-4c23-b32b-6968b272efb7/digit-optical-retail.jpg",
     "bodyWidth": 666,
     "bodyHeight": 532,
     "photographicBody": true
   },
   "pos-solutions-pharmacies": {
-    "background": "/__l5e/assets-v1/2dae59c3-7c0e-485a-96fc-b272680f7e90/pos-solutions-pharmacies-background.jpg",
-    "body": "/__l5e/assets-v1/d2b20a99-9185-41a5-a9b8-271ccf0e2a8d/digit-pharmacy-stock.jpg",
+    "background": "/media/2dae59c3-7c0e-485a-96fc-b272680f7e90/pos-solutions-pharmacies-background.jpg",
+    "body": "/media/d2b20a99-9185-41a5-a9b8-271ccf0e2a8d/digit-pharmacy-stock.jpg",
     "bodyWidth": 553,
     "bodyHeight": 605,
     "photographicBody": true
   },
   "pos-solutions-restaurants-cafes": {
-    "background": "/__l5e/assets-v1/93069a11-ff71-4adb-91b6-12bb3430e2bb/pos-solutions-restaurants-cafes-background.jpg",
-    "body": "/__l5e/assets-v1/60120414-1af2-4913-b653-2782506ce0c7/digit-restaurant-counter.jpg",
+    "background": "/media/93069a11-ff71-4adb-91b6-12bb3430e2bb/pos-solutions-restaurants-cafes-background.jpg",
+    "body": "/media/60120414-1af2-4913-b653-2782506ce0c7/digit-restaurant-counter.jpg",
     "bodyWidth": 896,
     "bodyHeight": 588,
     "photographicBody": true
   },
   "pos-solutions-sweets": {
-    "background": "/__l5e/assets-v1/05b42c2d-0ce7-4e64-8a8b-37d3531019ab/pos-solutions-sweets-background.jpg",
-    "body": "/__l5e/assets-v1/90032772-57c9-409c-981a-d319ce576315/pos-solutions-sweets-body.jpg"
+    "background": "/media/05b42c2d-0ce7-4e64-8a8b-37d3531019ab/pos-solutions-sweets-background.jpg",
+    "body": "/media/90032772-57c9-409c-981a-d319ce576315/pos-solutions-sweets-body.jpg"
   },
   "services-3-customization": {
-    "background": "/__l5e/assets-v1/f2698e0f-b0d9-474a-95a9-89e4daa658f3/services-3-customization-background.jpg",
-    "body": "/__l5e/assets-v1/72822574-b560-467f-a3ed-2a97e9a52086/digit-client-workstations.jpg",
+    "background": "/media/f2698e0f-b0d9-474a-95a9-89e4daa658f3/services-3-customization-background.jpg",
+    "body": "/media/72822574-b560-467f-a3ed-2a97e9a52086/digit-client-workstations.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 502,
     "photographicBody": true
   },
   "services-3-zatca-onboarding": {
-    "background": "/__l5e/assets-v1/f9c06885-783b-4462-b710-4ce638315d15/services-3-zatca-onboarding-background.jpg",
-    "body": "/__l5e/assets-v1/1bc75d72-95b3-464a-8b40-254bf567b5fd/services-3-zatca-onboarding-body.jpg"
+    "background": "/media/f9c06885-783b-4462-b710-4ce638315d15/services-3-zatca-onboarding-background.jpg",
+    "body": "/media/1bc75d72-95b3-464a-8b40-254bf567b5fd/services-3-zatca-onboarding-body.jpg"
   },
   "services-3-implementation": {
-    "background": "/__l5e/assets-v1/5ee2adb2-e02a-425f-ae71-fe8ffabae94f/services-3-implementation-background.jpg",
-    "body": "/__l5e/assets-v1/631d2a6f-77ce-4da5-bc81-342a48232ccf/digit-implementation-meeting.jpg",
+    "background": "/media/5ee2adb2-e02a-425f-ae71-fe8ffabae94f/services-3-implementation-background.jpg",
+    "body": "/media/631d2a6f-77ce-4da5-bc81-342a48232ccf/digit-implementation-meeting.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 512,
     "photographicBody": true
   },
   "services-3-data-migration": {
-    "background": "/__l5e/assets-v1/63243187-040a-4abd-b0b6-12000c4935eb/services-3-data-migration-background.jpg",
-    "body": "/__l5e/assets-v1/48690c47-5640-404a-ab6d-46f5b293a39f/services-3-data-migration-body.jpg"
+    "background": "/media/63243187-040a-4abd-b0b6-12000c4935eb/services-3-data-migration-background.jpg",
+    "body": "/media/48690c47-5640-404a-ab6d-46f5b293a39f/services-3-data-migration-body.jpg"
   },
   "services-3-discovery-workshop": {
-    "background": "/__l5e/assets-v1/d5924e2b-689c-4b7c-b81c-a0d5817e88a8/services-3-discovery-workshop-background.jpg",
-    "body": "/__l5e/assets-v1/ad13f1b0-5b0e-4cbc-b49f-f31b89ffc273/digit-project-meeting.jpg",
+    "background": "/media/d5924e2b-689c-4b7c-b81c-a0d5817e88a8/services-3-discovery-workshop-background.jpg",
+    "body": "/media/ad13f1b0-5b0e-4cbc-b49f-f31b89ffc273/digit-project-meeting.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 327,
     "photographicBody": true
   },
   "services-3-erpnext-service": {
-    "background": "/__l5e/assets-v1/0c35f687-c6fb-447c-b443-7106b67887c6/services-3-erpnext-service-background.jpg",
-    "body": "/__l5e/assets-v1/c400a4eb-3a0a-43a7-bef3-f40e3656c9b6/services-3-erpnext-service-body-modest.jpg"
+    "background": "/media/0c35f687-c6fb-447c-b443-7106b67887c6/services-3-erpnext-service-background.jpg",
+    "body": "/media/c400a4eb-3a0a-43a7-bef3-f40e3656c9b6/services-3-erpnext-service-body-modest.jpg"
   },
   "services-3-hosting": {
-    "background": "/__l5e/assets-v1/5b007b4f-b718-4361-995d-da9ffb76d6df/services-3-hosting-background.jpg",
-    "body": "/__l5e/assets-v1/1ba5bb23-8b7b-4238-87f2-e1a1cded6842/services-3-hosting-body.jpg"
+    "background": "/media/5b007b4f-b718-4361-995d-da9ffb76d6df/services-3-hosting-background.jpg",
+    "body": "/media/1ba5bb23-8b7b-4238-87f2-e1a1cded6842/services-3-hosting-body.jpg"
   },
   "services-3-maintenance": {
-    "background": "/__l5e/assets-v1/2c99a3ed-fe27-4181-86c9-f83826171d75/services-3-maintenance-background.jpg",
-    "body": "/__l5e/assets-v1/35ae041f-a0c1-46ba-819a-33f013cd2d4e/digit-equipment-maintenance.jpg",
+    "background": "/media/2c99a3ed-fe27-4181-86c9-f83826171d75/services-3-maintenance-background.jpg",
+    "body": "/media/35ae041f-a0c1-46ba-819a-33f013cd2d4e/digit-equipment-maintenance.jpg",
     "bodyWidth": 635,
     "bodyHeight": 727,
     "photographicBody": true
   },
   "services-3-support": {
-    "background": "/__l5e/assets-v1/95eebd7f-44cb-4d98-98ff-060911938990/services-3-support-background.jpg",
-    "body": "/__l5e/assets-v1/c01b4208-15d3-4d44-9242-3cfdccb1a2bd/services-3-support-body.jpg"
+    "background": "/media/95eebd7f-44cb-4d98-98ff-060911938990/services-3-support-background.jpg",
+    "body": "/media/c01b4208-15d3-4d44-9242-3cfdccb1a2bd/services-3-support-body.jpg"
   },
   "services-3-training": {
-    "background": "/__l5e/assets-v1/46e5c02b-66f9-4c9c-a1fa-ef3650d9040b/services-3-training-background.jpg",
-    "body": "/__l5e/assets-v1/1171f83a-3536-4921-b7e0-dfd65c6c2a1f/digit-employee-onboarding.jpg",
+    "background": "/media/46e5c02b-66f9-4c9c-a1fa-ef3650d9040b/services-3-training-background.jpg",
+    "body": "/media/1171f83a-3536-4921-b7e0-dfd65c6c2a1f/digit-employee-onboarding.jpg",
     "bodyWidth": 896,
     "bodyHeight": 600,
     "photographicBody": true
   },
   "features": {
-    "background": "/__l5e/assets-v1/ee9df45c-efb8-4e5f-847d-ce19e0198737/features-background.jpg",
-    "body": "/__l5e/assets-v1/85a2e01b-5b54-451b-949c-ef8ebbb569c0/digit-connected_departments.jpg",
+    "background": "/media/ee9df45c-efb8-4e5f-847d-ce19e0198737/features-background.jpg",
+    "body": "/media/85a2e01b-5b54-451b-949c-ef8ebbb569c0/digit-connected_departments.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 685,
     "photographicBody": true
   },
   "about-4": {
-    "background": "/__l5e/assets-v1/e03bfbb8-2392-4513-8def-7ea6c5703ba5/about-4-background.jpg",
-    "body": "/__l5e/assets-v1/0ef0a4df-49e0-4e08-bdd3-d0711f873044/about-4-body.jpg"
+    "background": "/media/e03bfbb8-2392-4513-8def-7ea6c5703ba5/about-4-background.jpg",
+    "body": "/media/0ef0a4df-49e0-4e08-bdd3-d0711f873044/about-4-body.jpg"
   },
   "careers": {
-    "background": "/__l5e/assets-v1/235697f7-a601-4c20-b63e-54fa983e8fd3/careers-background-sharp.webp",
-    "body": "/__l5e/assets-v1/1171f83a-3536-4921-b7e0-dfd65c6c2a1f/digit-employee-onboarding.jpg",
+    "background": "/media/235697f7-a601-4c20-b63e-54fa983e8fd3/careers-background-sharp.webp",
+    "body": "/media/1171f83a-3536-4921-b7e0-dfd65c6c2a1f/digit-employee-onboarding.jpg",
     "bodyWidth": 896,
     "bodyHeight": 600,
     "photographicBody": true
   },
   "demo": {
-    "background": "/__l5e/assets-v1/31d44cc3-ef69-4773-b067-e8c619bff8ba/demo-background.jpg",
-    "body": "/__l5e/assets-v1/b1f05c86-1d30-47b3-b60a-269bd83f4309/demo-body.jpg"
+    "background": "/media/31d44cc3-ef69-4773-b067-e8c619bff8ba/demo-background.jpg",
+    "body": "/media/b1f05c86-1d30-47b3-b60a-269bd83f4309/demo-body.jpg"
   },
   "modules": {
-    "background": "/__l5e/assets-v1/11e670c3-f9d6-473b-bc25-eb70f2d3b9fe/modules-background.jpg",
-    "body": "/__l5e/assets-v1/60fe460a-4669-426d-bf5f-19206f3b6494/digit-finance-trace.jpg",
+    "background": "/media/11e670c3-f9d6-473b-bc25-eb70f2d3b9fe/modules-background.jpg",
+    "body": "/media/60fe460a-4669-426d-bf5f-19206f3b6494/digit-finance-trace.jpg",
     "bodyWidth": 684,
     "bodyHeight": 708,
     "photographicBody": true
   },
   "contact-4": {
-    "background": "/__l5e/assets-v1/d3209060-54f6-4e2a-b41b-654481bd50e5/contact-4-background-modest.jpg",
-    "body": "/__l5e/assets-v1/48a2003b-877a-45de-a9c7-b35bbacbcebd/contact-4-body.jpg"
+    "background": "/media/d3209060-54f6-4e2a-b41b-654481bd50e5/contact-4-background-modest.jpg",
+    "body": "/media/48a2003b-877a-45de-a9c7-b35bbacbcebd/contact-4-body.jpg"
   },
   "industries": {
-    "background": "/__l5e/assets-v1/e96410ea-18d3-4e2b-b08a-a9cfa62e0753/industries-background.jpg",
-    "body": "/__l5e/assets-v1/35964bed-6a93-44e7-8ad0-2d4336880cd9/digit-factory-supervision.jpg",
+    "background": "/media/e96410ea-18d3-4e2b-b08a-a9cfa62e0753/industries-background.jpg",
+    "body": "/media/35964bed-6a93-44e7-8ad0-2d4336880cd9/digit-factory-supervision.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 635,
     "photographicBody": true
   },
   "faq": {
-    "background": "/__l5e/assets-v1/71ec21c7-ad07-402e-bd79-d2ebf54c98b5/faq-background.jpg",
-    "body": "/__l5e/assets-v1/7a7aa70e-d023-4885-b963-1065a4307a08/faq-body.jpg"
+    "background": "/media/71ec21c7-ad07-402e-bd79-d2ebf54c98b5/faq-background.jpg",
+    "body": "/media/7a7aa70e-d023-4885-b963-1065a4307a08/faq-body.jpg"
   },
   "pricing": {
-    "background": "/__l5e/assets-v1/097184a5-8b17-4393-bbe1-7439d78f48b4/pricing-background.jpg",
-    "body": "/__l5e/assets-v1/591dfcb2-a583-409e-b776-f1fbef51cbeb/pricing-body.jpg"
+    "background": "/media/097184a5-8b17-4393-bbe1-7439d78f48b4/pricing-background.jpg",
+    "body": "/media/591dfcb2-a583-409e-b776-f1fbef51cbeb/pricing-body.jpg"
   },
   "saudi-localization": {
-    "background": "/__l5e/assets-v1/0b3f82b5-0636-494f-81bb-ff1c298a02a9/saudi-localization-background.jpg",
-    "body": "/__l5e/assets-v1/19d01e25-be50-4438-86a3-1640fad1c5ee/saudi-localization-body.jpg"
+    "background": "/media/0b3f82b5-0636-494f-81bb-ff1c298a02a9/saudi-localization-background.jpg",
+    "body": "/media/19d01e25-be50-4438-86a3-1640fad1c5ee/saudi-localization-body.jpg"
   },
   "demo-3": {
-    "background": "/__l5e/assets-v1/c1902958-2aaa-4aba-be96-1a026bb9cdaf/demo-3-background-modest.jpg",
-    "body": "/__l5e/assets-v1/984f2de0-4f9f-4abc-a0c4-193752ac8b10/demo-3-body-modest.jpg"
+    "background": "/media/c1902958-2aaa-4aba-be96-1a026bb9cdaf/demo-3-background-modest.jpg",
+    "body": "/media/984f2de0-4f9f-4abc-a0c4-193752ac8b10/demo-3-body-modest.jpg"
   },
   "services-3": {
-    "background": "/__l5e/assets-v1/f99f0f3f-539b-4099-8ddf-a224b4c72fe9/services-3-background.jpg",
-    "body": "/__l5e/assets-v1/f2832b82-b441-487b-a1f1-b8a098f83ae0/digit-service_scope_session.jpg",
+    "background": "/media/f99f0f3f-539b-4099-8ddf-a224b4c72fe9/services-3-background.jpg",
+    "body": "/media/f2832b82-b441-487b-a1f1-b8a098f83ae0/digit-service_scope_session.jpg",
     "bodyWidth": 1024,
     "bodyHeight": 488,
     "photographicBody": true
   },
   "partnership": {
-    "background": "/__l5e/assets-v1/39043e1b-78d1-45fa-9304-fa6f8c12d9b9/partnership-background.jpg",
-    "body": "/__l5e/assets-v1/00398c4f-4516-4df4-9755-c4bcb75580c4/partnership-body.jpg"
+    "background": "/media/39043e1b-78d1-45fa-9304-fa6f8c12d9b9/partnership-background.jpg",
+    "body": "/media/00398c4f-4516-4df4-9755-c4bcb75580c4/partnership-body.jpg"
   },
   "starter": {
-    "background": "/__l5e/assets-v1/82b8ae80-9912-4b79-ad52-c0e6fbb7293c/starter-background.jpg",
-    "body": "/__l5e/assets-v1/97f402dd-a47e-4d0a-a3a6-c19ce60bb159/starter-body.jpg"
+    "background": "/media/82b8ae80-9912-4b79-ad52-c0e6fbb7293c/starter-background.jpg",
+    "body": "/media/97f402dd-a47e-4d0a-a3a6-c19ce60bb159/starter-body.jpg"
   },
   "terms": {
-    "background": "/__l5e/assets-v1/328fab25-28f7-47c8-b6b8-271f528e1fbc/terms-background.jpg",
-    "body": "/__l5e/assets-v1/28bb8a6f-5a88-4409-bc3a-2fa52d8129d6/terms-body.jpg"
+    "background": "/media/328fab25-28f7-47c8-b6b8-271f528e1fbc/terms-background.jpg",
+    "body": "/media/28bb8a6f-5a88-4409-bc3a-2fa52d8129d6/terms-body.jpg"
   },
   "pro": {
-    "background": "/__l5e/assets-v1/4e7e1e72-e817-4f5a-8a5b-1d849252163a/pro-background-modest.jpg",
-    "body": "/__l5e/assets-v1/839b6757-3de9-4f14-84e1-41b190f32c2f/pro-body-modest.jpg"
+    "background": "/media/4e7e1e72-e817-4f5a-8a5b-1d849252163a/pro-background-modest.jpg",
+    "body": "/media/839b6757-3de9-4f14-84e1-41b190f32c2f/pro-body-modest.jpg"
   },
   "trust-security": {
-    "background": "/__l5e/assets-v1/555ad65f-16cb-4700-be23-b724405d6730/trust-security-background.jpg",
-    "body": "/__l5e/assets-v1/88028e41-0ed0-40af-a881-43d64a794a44/trust-security-body.jpg"
+    "background": "/media/555ad65f-16cb-4700-be23-b724405d6730/trust-security-background.jpg",
+    "body": "/media/88028e41-0ed0-40af-a881-43d64a794a44/trust-security-body.jpg"
   },
   "hr-core-hr": {
-    "background": "/__l5e/assets-v1/83f3e044-0739-45c8-ab1e-86c1a6c83d2f/hr-core-hr-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/0086ab94-5e3a-40da-a746-c467c524acea/hr-core-hr-intro-960.webp",
-    "body": "/__l5e/assets-v1/2956fe78-6de4-4edf-952c-5be9eba7e9bb/hr-core-hr-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/e8370aa3-1dff-451a-9301-9973f0fb46ff/hr-core-hr-cta-960.webp",
+    "background": "/media/83f3e044-0739-45c8-ab1e-86c1a6c83d2f/hr-core-hr-intro.webp",
+    "backgroundSmall": "/media/0086ab94-5e3a-40da-a746-c467c524acea/hr-core-hr-intro-960.webp",
+    "body": "/media/2956fe78-6de4-4edf-952c-5be9eba7e9bb/hr-core-hr-cta.webp",
+    "bodySmall": "/media/e8370aa3-1dff-451a-9301-9973f0fb46ff/hr-core-hr-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-talent-hcm": {
-    "background": "/__l5e/assets-v1/f83e5714-4326-45f3-923c-83cfab068f0d/hr-talent-hcm-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/895e9de5-9a96-48bd-b664-13b05f0925b0/hr-talent-hcm-intro-960.webp",
-    "body": "/__l5e/assets-v1/18fde4d5-5b75-49e7-ae53-71e21e9ba6c9/hr-talent-hcm-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/2216633b-ba9e-497c-8e74-c852baf7e7b0/hr-talent-hcm-cta-960.webp",
+    "background": "/media/f83e5714-4326-45f3-923c-83cfab068f0d/hr-talent-hcm-intro.webp",
+    "backgroundSmall": "/media/895e9de5-9a96-48bd-b664-13b05f0925b0/hr-talent-hcm-intro-960.webp",
+    "body": "/media/18fde4d5-5b75-49e7-ae53-71e21e9ba6c9/hr-talent-hcm-cta.webp",
+    "bodySmall": "/media/2216633b-ba9e-497c-8e74-c852baf7e7b0/hr-talent-hcm-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-workforce-management": {
-    "background": "/__l5e/assets-v1/f3121dac-84a3-4138-ad38-e1af3a04ce35/hr-workforce-management-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/4399c7d5-224c-4243-977e-bc6ac26bec19/hr-workforce-management-intro-960.webp",
-    "body": "/__l5e/assets-v1/4bf8f6e1-08c9-4f38-b33f-970b3d296586/hr-workforce-management-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/61dfd884-5802-4069-9a35-6fe21a2542ff/hr-workforce-management-cta-960.webp",
+    "background": "/media/f3121dac-84a3-4138-ad38-e1af3a04ce35/hr-workforce-management-intro.webp",
+    "backgroundSmall": "/media/4399c7d5-224c-4243-977e-bc6ac26bec19/hr-workforce-management-intro-960.webp",
+    "body": "/media/4bf8f6e1-08c9-4f38-b33f-970b3d296586/hr-workforce-management-cta.webp",
+    "bodySmall": "/media/61dfd884-5802-4069-9a35-6fe21a2542ff/hr-workforce-management-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-payroll-rewards": {
-    "background": "/__l5e/assets-v1/149c22f8-c720-43d4-8b79-635ac94052ad/hr-payroll-rewards-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/1494b459-9ee3-43dc-8f29-6cc43b3a2266/hr-payroll-rewards-intro-960.webp",
-    "body": "/__l5e/assets-v1/78d7858b-666d-4848-9bee-5efdad9829c6/hr-payroll-rewards-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/c8caa0dd-d214-4dc6-bbd8-1a1fcdcffdb4/hr-payroll-rewards-cta-960.webp",
+    "background": "/media/149c22f8-c720-43d4-8b79-635ac94052ad/hr-payroll-rewards-intro.webp",
+    "backgroundSmall": "/media/1494b459-9ee3-43dc-8f29-6cc43b3a2266/hr-payroll-rewards-intro-960.webp",
+    "body": "/media/78d7858b-666d-4848-9bee-5efdad9829c6/hr-payroll-rewards-cta.webp",
+    "bodySmall": "/media/c8caa0dd-d214-4dc6-bbd8-1a1fcdcffdb4/hr-payroll-rewards-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-employee-experience": {
-    "background": "/__l5e/assets-v1/a2e68dd7-3e97-4f5a-94c2-7ee92f10b73a/hr-employee-experience-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/1092f3a4-1cf5-45e2-a69f-aba6dfc3896f/hr-employee-experience-intro-960.webp",
-    "body": "/__l5e/assets-v1/b5e7a794-f359-4c26-add8-4e842e2226da/hr-employee-experience-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/6e9fa563-ae2d-4496-b45d-281347609ce8/hr-employee-experience-cta-960.webp",
+    "background": "/media/a2e68dd7-3e97-4f5a-94c2-7ee92f10b73a/hr-employee-experience-intro.webp",
+    "backgroundSmall": "/media/1092f3a4-1cf5-45e2-a69f-aba6dfc3896f/hr-employee-experience-intro-960.webp",
+    "body": "/media/b5e7a794-f359-4c26-add8-4e842e2226da/hr-employee-experience-cta.webp",
+    "bodySmall": "/media/6e9fa563-ae2d-4496-b45d-281347609ce8/hr-employee-experience-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-people-intelligence": {
-    "background": "/__l5e/assets-v1/c4fb8b17-9255-443e-b7a7-a45845c1cfd2/hr-people-intelligence-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/18cee6cf-6328-4892-a4d8-f5d3faed27ff/hr-people-intelligence-intro-960.webp",
-    "body": "/__l5e/assets-v1/00538c30-d811-45e7-8196-ef9e361f6435/hr-people-intelligence-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/e9565384-ee6a-48f8-b069-3e9004dfe8b9/hr-people-intelligence-cta-960.webp",
+    "background": "/media/c4fb8b17-9255-443e-b7a7-a45845c1cfd2/hr-people-intelligence-intro.webp",
+    "backgroundSmall": "/media/18cee6cf-6328-4892-a4d8-f5d3faed27ff/hr-people-intelligence-intro-960.webp",
+    "body": "/media/00538c30-d811-45e7-8196-ef9e361f6435/hr-people-intelligence-cta.webp",
+    "bodySmall": "/media/e9565384-ee6a-48f8-b069-3e9004dfe8b9/hr-people-intelligence-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   },
   "hr-administration-governance": {
-    "background": "/__l5e/assets-v1/cb791d9e-329f-4445-a0db-ba1e6dcb8cab/hr-administration-governance-intro.webp",
-    "backgroundSmall": "/__l5e/assets-v1/bf4c3869-2ced-43ab-8a79-25afa2cb423f/hr-administration-governance-intro-960.webp",
-    "body": "/__l5e/assets-v1/23cdc153-89bc-45cf-be40-263cab0ffba6/hr-administration-governance-cta.webp",
-    "bodySmall": "/__l5e/assets-v1/7384c7ea-634a-4886-8e75-a5b9ec183d03/hr-administration-governance-cta-960.webp",
+    "background": "/media/cb791d9e-329f-4445-a0db-ba1e6dcb8cab/hr-administration-governance-intro.webp",
+    "backgroundSmall": "/media/bf4c3869-2ced-43ab-8a79-25afa2cb423f/hr-administration-governance-intro-960.webp",
+    "body": "/media/23cdc153-89bc-45cf-be40-263cab0ffba6/hr-administration-governance-cta.webp",
+    "bodySmall": "/media/7384c7ea-634a-4886-8e75-a5b9ec183d03/hr-administration-governance-cta-960.webp",
     "bodyWidth": 1920,
     "bodyHeight": 960
   }

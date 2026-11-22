@@ -3,9 +3,7 @@
  * Logos were supplied by the owner (300px transparent originals, served as WebP CDN assets); names come from the
  * logo artwork itself and are used as alt text, so no company is described beyond its own mark.
  */
-type Pointer = { url: string };
-
-const POINTERS = import.meta.glob<Pointer>('../assets/customers/*.webp.asset.json', { eager: true, import: 'default' });
+const POINTERS = import.meta.glob<string>('../assets/customers/*.webp', { eager: true, import: 'default' });
 
 export type CustomerLogo = {
   /** File stem of the asset pointer in src/assets/customers. */
@@ -59,9 +57,9 @@ const ENTRIES: Entry[] = [
 ];
 
 export const CUSTOMER_LOGOS: CustomerLogo[] = ENTRIES.map(entry => {
-  const pointer = POINTERS[`../assets/customers/${entry.file}.webp.asset.json`];
-  if (!pointer) throw new Error(`Missing customer logo asset: ${entry.file}`);
-  return { ...entry, width: 300, src: pointer.url };
+  const src = POINTERS[`../assets/customers/${entry.file}.webp`];
+  if (!src) throw new Error(`Missing customer logo asset: ${entry.file}`);
+  return { ...entry, width: 300, src };
 });
 
 /** Approved customer figure (claims rule): «أكثر من 200 منشأة سعودية». */

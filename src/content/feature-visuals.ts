@@ -1,8 +1,8 @@
 import type { L } from "@/content/product-shots";
 import scenes from "@/content/page-scenes.json";
-import signature from "@/assets/features/feature-e-signature.webp.asset.json";
-import documents from "@/assets/features/feature-documents.webp.asset.json";
-import mfa from "@/assets/features/feature-mfa.webp.asset.json";
+import signature from "@/assets/features/feature-e-signature.webp";
+import documents from "@/assets/features/feature-documents.webp";
+import mfa from "@/assets/features/feature-mfa.webp";
 
 /**
  * Visuals for the ten capability rows on /features (owner 2026-11-05: icons alone are not acceptable).
@@ -19,13 +19,13 @@ const scene = scenes as Record<"trust-security" | "services-3-hosting", { backgr
 export const FEATURE_VISUALS: Record<string, FeatureVisual> = {
   // التوقيع الرقمي
   "797bd3e8": {
-    kind: "photo", src: signature.url, width: 1600, height: 1008,
+    kind: "photo", src: signature, width: 1600, height: 1008,
     alt: { ar: "مدير سعودي يوقّع مستندًا إلكترونيًا من جواله", en: "A Saudi manager signing a document electronically on his phone" },
     caption: { ar: "اعتماد المستند من الجوال، مع أثر لمن وقّع ومتى", en: "Approving a document from the phone, with a record of who signed and when" },
   },
   // إدارة المستندات
   "c0ec34f": {
-    kind: "photo", src: documents.url, width: 1600, height: 1008,
+    kind: "photo", src: documents, width: 1600, height: 1008,
     alt: { ar: "موظف ينقل ملف مستندات إلى التخزين السحابي", en: "An employee moving a document folder into cloud storage" },
     caption: { ar: "المستندات مرفقة بمعاملاتها ومحفوظة أونلاين", en: "Documents attached to their transactions and stored online" },
   },
@@ -48,7 +48,7 @@ export const FEATURE_VISUALS: Record<string, FeatureVisual> = {
   },
   // الأمان والتحقق الثنائي
   "5ff1e3ba": {
-    kind: "photo", src: mfa.url, width: 1600, height: 1008,
+    kind: "photo", src: mfa, width: 1600, height: 1008,
     alt: { ar: "مستخدم يؤكد خطوة دخول ثانية من جواله", en: "A user confirming a second sign-in step on his phone" },
     caption: { ar: "خطوة تحقق ثانية من الجوال قبل الدخول", en: "A second verification step from the phone before signing in" },
   },

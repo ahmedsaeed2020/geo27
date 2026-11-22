@@ -18,7 +18,7 @@ describe("Bilingual site", () => {
   });
   it("preserves external services, media URLs, numbers and HTML structure", () => {
     expect(localeHref("https://digit-erp.com/starter/#Checkout", "en")).toBe("https://digit-erp.com/starter/#Checkout");
-    expect(localeHref("/__l5e/assets-v1/photo.jpg", "en")).toBe("/__l5e/assets-v1/photo.jpg");
+    expect(localeHref("/media/photo.jpg", "en")).toBe("/media/photo.jpg");
     expect(localeHref("/en/modules/sales", "en")).toBe("/en/modules/sales");
     expect(localizeData({ href: "/modules/sales", price: 1499 })).toEqual({ href: "/en/modules/sales", price: 1499 });
     expect(translate('<span class="is-23">من المسؤول</span>')).toBe('<span class="is-23">Who is responsible</span>');

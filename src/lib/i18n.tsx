@@ -20,7 +20,7 @@ export function translate(text: string, locale: Locale = "en"): string {
   return dictionary[text] ?? dictionary[normalized] ?? text.replace(/الشريحة /g, "Slide ");
 }
 export function localeHref(href: string, locale: Locale): string {
-  if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/__l5e/") || /\.[a-z0-9]+(?:[?#]|$)/i.test(href)) return href;
+  if (!href.startsWith("/") || href.startsWith("//") || /\.[a-z0-9]+(?:[?#]|$)/i.test(href)) return href;
   // Internal links point straight at the canonical URL: no trailing slash (imported WordPress links carry one), so
   // crawlers never hop through a redirect.
   const [, path = "", rest = ""] = /^([^?#]*)(.*)$/.exec(href) ?? [];

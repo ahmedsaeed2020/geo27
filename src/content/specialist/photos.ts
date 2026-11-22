@@ -4,8 +4,8 @@
 // a hijab fully covering her hair.
 import type { L } from './types';
 
-const pointers = import.meta.glob<{ url: string }>('/src/assets/profile/*.asset.json', { eager: true, import: 'default' });
-const url = (name: string) => pointers[`/src/assets/profile/${name}.webp.asset.json`]?.url ?? '';
+const pointers = import.meta.glob<string>('/src/assets/profile/*.webp', { eager: true, import: 'default' });
+const url = (name: string) => pointers[`/src/assets/profile/${name}.webp`] ?? '';
 
 export type Photo = { key: string; src: string; width: number; height: number; alt: L; profilePage: number };
 

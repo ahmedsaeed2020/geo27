@@ -10,7 +10,10 @@ describe('success stories logo ticker', () => {
   it('shows every supplied customer logo once per loop, each with a served asset', () => {
     expect(CUSTOMER_LOGOS).toHaveLength(35);
     expect(new Set(CUSTOMER_LOGOS.map(l => l.file)).size).toBe(35);
-    for (const logo of CUSTOMER_LOGOS) expect(logo.src).toMatch(/^\/__l5e\/assets-v1\/.+\.webp$/);
+    for (const logo of CUSTOMER_LOGOS) {
+      expect(logo.src).toMatch(/\.webp/);
+      expect(logo.src).not.toContain("__l5e");
+    }
   });
 
   it('uses the approved customer figure', () => {

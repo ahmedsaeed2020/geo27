@@ -1,11 +1,11 @@
 import type { L } from "@/content/product-shots";
-import mobileShop from "@/assets/frames/pos-mobile-shop.webp.asset.json";
-import optical from "@/assets/frames/pos-optical.webp.asset.json";
-import pharmacy from "@/assets/frames/pos-pharmacy.webp.asset.json";
-import cafe from "@/assets/frames/pos-cafe.webp.asset.json";
-import retailCheckout from "@/assets/frames/pos-retail-checkout.webp.asset.json";
-import factory from "@/assets/frames/factory-work-order.webp.asset.json";
-import projectReview from "@/assets/frames/project-review-meeting.webp.asset.json";
+import mobileShop from "@/assets/frames/pos-mobile-shop.webp";
+import optical from "@/assets/frames/pos-optical.webp";
+import pharmacy from "@/assets/frames/pos-pharmacy.webp";
+import cafe from "@/assets/frames/pos-cafe.webp";
+import retailCheckout from "@/assets/frames/pos-retail-checkout.webp";
+import factory from "@/assets/frames/factory-work-order.webp";
+import projectReview from "@/assets/frames/project-review-meeting.webp";
 
 /**
  * Fills for the imported pages' browser-style frames ("digit-erp.com / app / …") outside the hero.
@@ -19,7 +19,7 @@ export type FrameFill =
   | { kind: "photo"; caption: L; src?: { url: string; width: number; height: number } };
 
 /** `src` swaps in a dedicated clear photo (1600×1008) when the page's own body photo is too small or staged. */
-const photo = (ar: string, en: string, src?: { url: string }): FrameFill => ({ kind: "photo", caption: { ar, en }, ...(src ? { src: { url: src.url, width: 1600, height: 1008 } } : {}) });
+const photo = (ar: string, en: string, src?: string): FrameFill => ({ kind: "photo", caption: { ar, en }, ...(src ? { src: { url: src, width: 1600, height: 1008 } } : {}) });
 const screen = (id: string): FrameFill => ({ kind: "screen", id });
 
 export const PAGE_FRAMES: Record<string, Record<string, FrameFill>> = {

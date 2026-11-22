@@ -19,7 +19,7 @@ export type Shot = {
 export const nativeWidth = (shot: Shot) => Math.round((shot.full?.width ?? shot.width) / (shot.density ?? 1));
 export type Theme = { no: number; key: string; chip: L; title: L; hook: L; shots: string[] };
 
-const pointers = import.meta.glob<{ url: string }>("/src/assets/product/*.asset.json", { eager: true, import: "default" });
+const pointers = import.meta.glob<string>("/src/assets/product/*.jpg", { eager: true, import: "default" });
 
 type Row = [id: string, theme: number, width: number, height: number, ar: string, en: string];
 const ROWS: Row[] = [
@@ -82,9 +82,9 @@ const ROWS: Row[] = [
 ];
 
 export const SHOTS: Record<string, Shot> = Object.fromEntries(ROWS.map(([id, theme, width, height, ar, en]) => {
-  const pointer = pointers[`/src/assets/product/${id}.jpg.asset.json`];
-  if (!pointer) throw new Error(`Missing product screenshot asset: ${id}`);
-  return [id, { id, src: pointer.url, width, height, theme, caption: { ar, en } }];
+  const src = pointers[`/src/assets/product/${id}.jpg`];
+  if (!src) throw new Error(`Missing product screenshot asset: ${id}`);
+  return [id, { id, src, width, height, theme, caption: { ar, en } }];
 }));
 
 export function shot(id: string): Shot {

@@ -2,15 +2,15 @@
 // Riyadh meeting room. The room and people are a generated photograph from the supplied characters; the large display
 // shows the real DIGIT CRM home screen (crm2-home source capture), composited onto the blank display without editing
 // its pixels. The English scene is the mirrored photograph with the same screen composited the right way round.
-import ar1920 from '@/assets/lead-scene/advisor-owner-meeting-ar-1920.webp.asset.json';
-import ar1280 from '@/assets/lead-scene/advisor-owner-meeting-ar-1280.webp.asset.json';
-import ar800 from '@/assets/lead-scene/advisor-owner-meeting-ar-800.webp.asset.json';
-import en1920 from '@/assets/lead-scene/advisor-owner-meeting-en-1920.webp.asset.json';
-import en1280 from '@/assets/lead-scene/advisor-owner-meeting-en-1280.webp.asset.json';
-import en800 from '@/assets/lead-scene/advisor-owner-meeting-en-800.webp.asset.json';
+import ar1920 from '@/assets/lead-scene/advisor-owner-meeting-ar-1920.webp';
+import ar1280 from '@/assets/lead-scene/advisor-owner-meeting-ar-1280.webp';
+import ar800 from '@/assets/lead-scene/advisor-owner-meeting-ar-800.webp';
+import en1920 from '@/assets/lead-scene/advisor-owner-meeting-en-1920.webp';
+import en1280 from '@/assets/lead-scene/advisor-owner-meeting-en-1280.webp';
+import en800 from '@/assets/lead-scene/advisor-owner-meeting-en-800.webp';
 import type { L } from '@/content/specialist/types';
 
-const set = (a: { url: string }, b: { url: string }, c: { url: string }) => ({ src: b.url, srcSet: `${c.url} 800w, ${b.url} 1280w, ${a.url} 1920w` });
+const set = (a: string, b: string, c: string) => ({ src: b, srcSet: `${c} 800w, ${b} 1280w, ${a} 1920w` });
 
 export const LEAD_SCENE = { ar: set(ar1920, ar1280, ar800), en: set(en1920, en1280, en800) } as const;
 

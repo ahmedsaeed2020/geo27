@@ -5,7 +5,7 @@
 import type { L, ProductKey } from '@/content/catalog';
 import type { GlyphName } from '@/components/icons/digit-glyphs';
 import { PHOTOS } from '@/content/specialist/photos';
-import retailCheckout from '@/assets/frames/pos-retail-checkout.webp.asset.json';
+import retailCheckout from '@/assets/frames/pos-retail-checkout.webp';
 
 export type FamilyVisual = { glyph: GlyphName; photo: { src: string; alt: L } };
 
@@ -17,7 +17,7 @@ export const FAMILY_VISUAL: Record<ProductKey, FamilyVisual> = {
   construction: { glyph: 'hardHat', photo: profile('construction-aerial') },
   crm: { glyph: 'customers', photo: profile('crm-sales-call') },
   fsm: { glyph: 'wrench', photo: profile('fsm-rooftop-technician') },
-  pos: { glyph: 'pos', photo: { src: retailCheckout.url, alt: { ar: 'كاشير يمسح منتجًا عند نقطة البيع في متجر سعودي', en: 'A cashier scanning a product at the till in a Saudi store' } } },
+  pos: { glyph: 'pos', photo: { src: retailCheckout, alt: { ar: 'كاشير يمسح منتجًا عند نقطة البيع في متجر سعودي', en: 'A cashier scanning a product at the till in a Saudi store' } } },
 };
 
 /** Keyed `${product}:${department or solution id}`. */

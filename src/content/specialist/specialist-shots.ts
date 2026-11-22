@@ -6,7 +6,7 @@
 // among them and must never be registered.
 import type { Shot } from '@/content/product-shots';
 
-const pointers = import.meta.glob<{ url: string }>(['/src/assets/construction-screens/*.asset.json', '/src/assets/crm-screens/*.asset.json'], { eager: true, import: 'default' });
+const pointers = import.meta.glob<string>(['/src/assets/construction-screens/*.webp', '/src/assets/crm-screens/*.webp'], { eager: true, import: 'default' });
 
 type Row = [id: string, width: number, height: number, fullWidth: number, fullHeight: number, ar: string, en: string];
 
@@ -35,9 +35,9 @@ const CRM_ROWS: Row[] = [
 
 const url = (file: string) => {
   const folder = file.startsWith('con-') ? 'construction-screens' : 'crm-screens';
-  const pointer = pointers[`/src/assets/${folder}/${file}.asset.json`];
-  if (!pointer) throw new Error(`Missing specialist screenshot asset: ${file}`);
-  return pointer.url;
+  const src = pointers[`/src/assets/${folder}/${file}`];
+  if (!src) throw new Error(`Missing specialist screenshot asset: ${file}`);
+  return src;
 };
 
 // Feature close-ups for the screen mosaics: one card, chart or navigation panel each, cut from the same CRM captures

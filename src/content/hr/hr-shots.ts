@@ -5,7 +5,7 @@
 // in 2026-11 that they are not real employees and approved the screens for the public pages.
 import type { Shot } from '@/content/product-shots';
 
-const pointers = import.meta.glob<{ url: string }>('/src/assets/hr/*.asset.json', { eager: true, import: 'default' });
+const pointers = import.meta.glob<string>('/src/assets/hr/*.webp', { eager: true, import: 'default' });
 
 type Row = [no: string, slug: string, width: number, height: number, fullWidth: number, fullHeight: number, ar: string, en: string];
 const ROWS: Row[] = [
@@ -28,9 +28,9 @@ const ROWS: Row[] = [
 ];
 
 const url = (file: string) => {
-  const pointer = pointers[`/src/assets/hr/${file}.asset.json`];
-  if (!pointer) throw new Error(`Missing HR screenshot asset: ${file}`);
-  return pointer.url;
+  const src = pointers[`/src/assets/hr/${file}`];
+  if (!src) throw new Error(`Missing HR screenshot asset: ${file}`);
+  return src;
 };
 
 export const HR_SHOTS: Record<string, Shot> = Object.fromEntries(

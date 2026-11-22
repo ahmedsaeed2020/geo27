@@ -11,8 +11,8 @@ describe("Contextual page scenes", () => {
     const keys = [...manifest.map(page => page.key), "home", "starter", "pro"];
     for (const key of keys) {
       expect(collection[key], key).toBeDefined();
-      expect(collection[key]?.background, key).toMatch(/^\/__l5e\/assets-v1\//);
-      expect(collection[key]?.body, key).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(collection[key]?.background, key).toMatch(/^\/media\/[^/]+\/.+/);
+      expect(collection[key]?.body, key).toMatch(/^\/media\/[^/]+\/.+/);
       expect(collection[key]?.body, key).not.toBe(collection[key]?.background);
     }
   });
@@ -23,7 +23,7 @@ describe("Contextual page scenes", () => {
       const s = collection[`hr-${m.slug}`];
       expect(s, m.slug).toBeDefined();
       for (const u of [s?.background, s?.body, s?.backgroundSmall, s?.bodySmall]) {
-        expect(u, m.slug).toMatch(/^\/__l5e\/assets-v1\//);
+        expect(u, m.slug).toMatch(/^\/media\/[^/]+\/.+/);
         urls.add(u!);
       }
     }
