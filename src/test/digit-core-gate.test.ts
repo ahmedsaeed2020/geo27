@@ -41,7 +41,7 @@ describe("DIGIT Core sign-in gate", () => {
   });
 
   it("assistant refuses visitors without a DIGIT Core session", async () => {
-    process.env["LOVABLE_API_KEY"] = "test";
+    process.env["OPENAI_API_KEY"] = "test";
     const res = await handleAssistant(new Request("http://localhost/api/assistant", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", parts: [{ type: "text", text: "hi" }] }] }) }));
     expect(res.status).toBe(401);
   });

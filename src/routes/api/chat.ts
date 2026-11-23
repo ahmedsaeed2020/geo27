@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createOpenAI } from "@ai-sdk/openai";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import {
-  createLovableAiGatewayRunIdFetch,
-  getLovableAiGatewayRunId,
-  withLovableAiGatewayRunIdHeader,
-} from "@/lib/chat/run-id";
 import { DIGIT_ASSISTANT_INSTRUCTIONS } from "@/lib/chat/knowledge.server";
 
-const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1";
-const MODEL = "openai/gpt-6-astra";
+const DEFAULT_MODEL = "gpt-4o-mini";
 
 const MAX_MESSAGES = 60;
 const MAX_BODY_CHARS = 60_000;
@@ -28,10 +22,11 @@ async function ownedThread(threadId: unknown, visitorId: unknown): Promise<strin
 }
 
 async function handleChat(request: Request) {
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = process.env["OPENAI_API_KEY"];
   if (!apiKey) {
     return Response.json({ error: "AI is not configured" }, { status: 500 });
   }
+  const model = process.env["OPENAI_MODEL"] || DEFAULT_MODEL;
 
   let body: { messages?: UIMessage[]; threadId?: string; visitorId?: string; locale?: string };
   try {
@@ -53,29 +48,14 @@ async function handleChat(request: Request) {
     return Response.json({ error: "Too many messages, please wait a few minutes" }, { status: 429 });
   }
 
-  const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
-  const provider = createOpenAI({
-    baseURL: GATEWAY_URL,
-    apiKey,
-    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-    fetch: runIdFetch.fetch,
-  });
+  const provider = createOpenAI({ apiKey });
 
   const modelMessages = await convertToModelMessages(messages);
   const result = streamText({
-    model: provider.responses(MODEL),
+    model: provider(model),
     system: DIGIT_ASSISTANT_INSTRUCTIONS,
     messages: modelMessages,
     abortSignal: request.signal,
-    providerOptions: {
-      openai: {
-        store: false,
-        forceReasoning: true,
-        reasoningEffort: "low",
-        reasoningSummary: "auto",
-        include: ["reasoning.encrypted_content"],
-      },
-    },
   });
 
   const response = result.toUIMessageStreamResponse({
@@ -109,7 +89,7 @@ async function handleChat(request: Request) {
     },
   });
 
-  return withLovableAiGatewayRunIdHeader(response, runIdFetch);
+  return response;
 }
 
 export const Route = createFileRoute("/api/chat")({

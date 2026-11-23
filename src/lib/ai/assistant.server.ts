@@ -1,16 +1,14 @@
 /**
- * DIGIT Assistant — server side of /api/assistant. Server-only: reads LOVABLE_API_KEY inside the request and streams
- * the Lovable AI Gateway (OpenAI Responses) back as an AI SDK UI-message stream. Tools are declared without `execute`,
+ * DIGIT Assistant — server side of /api/assistant. Server-only: reads OPENAI_API_KEY inside the request and streams
+ * OpenAI chat completions back as an AI SDK UI-message stream. Tools are declared without `execute`,
  * so every tool call is handed to the browser, which runs it against the permission-scoped virtual store.
  */
 import { createOpenAI } from "@ai-sdk/openai";
 import { convertToModelMessages, jsonSchema, streamText, tool, type ToolSet, type UIMessage } from "ai";
 import { ASSISTANT_TOOLS, type AssistantContext } from "@/lib/assistant/protocol";
 import { isValidSiteToken, siteTokenFromCookieHeader } from "@/lib/siteAuth.server";
-import { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId, withLovableAiGatewayRunIdHeader } from "./run-id.server.ts";
 
-const GATEWAY = "https://ai.gateway.lovable.dev/v1";
-const MODEL = "openai/gpt-6-astra";
+const DEFAULT_MODEL = "gpt-4o-mini";
 const MAX_BODY = 600_000; // bytes
 const MAX_MESSAGES = 40;
 
@@ -85,7 +83,7 @@ export function safeError(e: unknown, lang: "ar" | "en"): string {
 }
 
 /**
- * Drop reasoning parts from every assistant message except the latest one: the gateway is stateless, and older
+ * Drop reasoning parts from every assistant message except the latest one: the provider is stateless, and older
  * encrypted reasoning adds weight without helping (and can fail to decrypt on another deployment).
  */
 export function prepareHistory(messages: UIMessage[]): UIMessage[] {
@@ -110,8 +108,9 @@ function buildTools(): ToolSet {
 export async function handleAssistant(request: Request): Promise<Response> {
   // signed-in DIGIT Core users only: the public site must not be able to spend AI requests through this endpoint
   if (!(await isValidSiteToken(siteTokenFromCookieHeader(request.headers.get("cookie"))))) return text(401, "Sign in to use the assistant.");
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = process.env["OPENAI_API_KEY"];
   if (!apiKey) return text(500, "AI is not configured for this project.");
+  const model = process.env["OPENAI_MODEL"] || DEFAULT_MODEL;
   const len = Number(request.headers.get("content-length") ?? 0);
   if (len > MAX_BODY) return text(413, "Conversation is too long. Start a new conversation.");
   let body: unknown;
@@ -137,36 +136,18 @@ export async function handleAssistant(request: Request): Promise<Response> {
     return text(400, ctx.lang === "ar" ? "تعذّر قراءة المحادثة. ابدأ محادثة جديدة." : "Couldn't read the conversation. Start a new conversation.");
   }
 
-  const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
-  const provider = createOpenAI({
-    baseURL: GATEWAY,
-    apiKey,
-    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-    fetch: runIdFetch.fetch,
-  });
+  const provider = createOpenAI({ apiKey });
   const result = streamText({
-    model: provider.responses(MODEL),
+    model: provider(model),
     instructions: instructionsFor(ctx),
     messages: modelMessages,
     tools: buildTools(),
     maxRetries: 0,
     abortSignal: request.signal,
-    providerOptions: {
-      openai: {
-        forceReasoning: true,
-        reasoningEffort: "low",
-        reasoningSummary: "auto",
-        store: false,
-        include: ["reasoning.encrypted_content"],
-      },
-    },
   });
-  return withLovableAiGatewayRunIdHeader(
-    result.toUIMessageStreamResponse({
-      originalMessages: msgs as UIMessage[],
-      sendReasoning: true,
-      onError: (e) => safeError(e, ctx.lang),
-    }),
-    runIdFetch,
-  );
+  return result.toUIMessageStreamResponse({
+    originalMessages: msgs as UIMessage[],
+    sendReasoning: true,
+    onError: (e) => safeError(e, ctx.lang),
+  });
 }
