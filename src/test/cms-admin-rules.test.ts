@@ -104,11 +104,10 @@ describe('admin sections by role', () => {
     const { tabsFor } = await import('@/components/cms/admin/tabs');
     expect(tabsFor('sales').map(t => t.id)).toEqual(['overview', 'leads', 'chats', 'campaigns', 'security', 'audit']);
   });
-  it('keeps customer data, team and branding away from editors', async () => {
+  it('keeps customer data, team, branding and the legacy home section away from editors', async () => {
     const { tabsFor } = await import('@/components/cms/admin/tabs');
     const ids = tabsFor('editor').map(t => t.id);
-    for (const hidden of ['leads', 'chats', 'team', 'branding']) expect(ids).not.toContain(hidden);
-    expect(ids).toContain('home');
+    for (const hidden of ['leads', 'chats', 'team', 'branding', 'home']) expect(ids).not.toContain(hidden);
   });
 });
 
