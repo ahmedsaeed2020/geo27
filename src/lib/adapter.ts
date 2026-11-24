@@ -150,6 +150,17 @@ export type DocHook = (doc: Doc, before: Doc | undefined) => { doc: Doc; errors?
 const docHooks: Record<string, DocHook[]> = {};
 export function registerDocHook(doctype: string, h: DocHook) { (docHooks[doctype] ??= []).push(h); }
 export class DocValidationError extends Error { constructor(public errors: string[]) { super(errors.join("\n")); } }
+export type AdapterCommit = { op: "insert" | "update" | "remove"; doctype: string; name: string; doc?: Doc };
+let commitHook: ((event: AdapterCommit) => void) | null = null;
+let commitSilence = 0;
+/** Live backends (the Supabase CRM adapter) hear user writes. Hydration wraps itself in silenceAdapterCommit. */
+export function setAdapterCommitHook(fn: ((event: AdapterCommit) => void) | null) { commitHook = fn; }
+export function silenceAdapterCommit<T>(fn: () => T): T {
+  commitSilence++;
+  try { return fn(); } finally { commitSilence--; }
+}
+function emitCommit(event: AdapterCommit) { if (commitSilence === 0) commitHook?.(event); }
+
 function runHooks(doctype: string, doc: Doc, before: Doc | undefined): { doc: Doc; after: ((d: Doc) => void)[] } {
   let d = doc; const errs: string[] = []; const after: ((d: Doc) => void)[] = [];
   for (const h of docHooks[doctype] ?? []) { const r = h(d, before); d = r.doc; if (r.errors) errs.push(...r.errors); if (r.after) after.push(r.after); }
@@ -239,7 +250,9 @@ export const adapter = {
     if (doctype !== "Version" && ephemeralDepth === 0) logVersion(doctype, d.name, { created: true });
     for (const a of after) a(d);
     save();
-    return store[doctype]![d.name]!;
+    const saved = store[doctype]![d.name]!;
+    emitCommit({ op: "insert", doctype, name: saved.name, doc: saved });
+    return saved;
   },
   /** Bulk seed insert: no Version log and no per-record save; call flush() afterwards. */
   insertDocQuiet(doctype: string, data: Record<string, unknown>) {
@@ -293,12 +306,14 @@ export const adapter = {
     store[doctype] = { ...store[doctype], [name]: { ...cur, ...patch, modified: new Date().toISOString() } }; touch(doctype);
     for (const a of after) a(store[doctype]![name]!);
     save();
+    emitCommit({ op: "update", doctype, name, doc: store[doctype]![name] });
   },
   remove(doctype: string, name: string) {
     if (!store[doctype]) return;
     const { [name]: _, ...rest } = store[doctype];
     store[doctype] = rest; touch(doctype); keepUserWrite(doctype, name);
     save();
+    emitCommit({ op: "remove", doctype, name });
   },
   /** Records in `doctype` whose `fieldname` points to `value` (connections). */
   related(doctype: string, fieldname: string, value: string) {

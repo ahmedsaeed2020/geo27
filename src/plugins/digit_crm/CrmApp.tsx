@@ -32,6 +32,7 @@ import { appIconFor } from "@/components/enterprise/iconMap";
 import { BandTabsHost, ContextStrip, KpiRow, type KpiItem } from "@/components/enterprise/kit/templates";
 import { DoneTodayCard, ForecastTrendBlock, LeadersStrip, TeamCardsBlock, TodayTimelineCard } from "./HomeBoard";
 import { FollowBulkBar, SalesQueue, TargetRingCard, UpcomingCard, WaitChip } from "./SalesDesk";
+import { syncCrmFromSupabase } from "@/lib/crm-supabase-sync";
 
 /** `bare` pages (module command centers) render their own command header instead of the standard page head. */
 export function CrmFrame({ title, subtitle, actions, children, bare, tabs }: { title: string; subtitle: string; actions?: ReactNode; children: (user: string) => ReactNode; bare?: boolean; /** section tabs drawn right under the band */ tabs?: ReactNode }) {
@@ -43,6 +44,7 @@ export function CrmFrame({ title, subtitle, actions, children, bare, tabs }: { t
   // rail and sections (experience slot Sidebar, ./slots.tsx) instead of a per-page sidebar prop.
   const xp = useActiveExperience();
   useEffect(() => { if (enabled) { enterApp("digit_crm"); if (xp !== "digit_crm") setActiveExperience("digit_crm"); } }, [enabled, xp]);
+  useEffect(() => { if (enabled) void syncCrmFromSupabase().catch((error) => console.error("[crm] supabase load failed", error)); }, [enabled]);
   return (
     <Shell crumbs={[{ label: "", to: <Link to="/digit-crm" className="hover:underline">DIGIT CRM</Link> }, { label: title }]}>
       {!hyd ? <div className="p-6 text-sm text-muted-foreground" data-dc-state="loading">Loading…</div>

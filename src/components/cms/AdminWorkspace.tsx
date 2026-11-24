@@ -150,9 +150,12 @@ export default function AdminWorkspace() {
       <main className="v3-cms-main">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold">{current?.label}</h2>
-          <a href="/" target="_blank" rel="noopener" className="text-sm text-primary underline-offset-4 hover:underline">
-            فتح الموقع
-          </a>
+          <span className="flex items-center gap-4">
+            <a href="/digit-crm" className="text-sm text-primary underline-offset-4 hover:underline">Open CRM</a>
+            <a href="/" target="_blank" rel="noopener" className="text-sm text-primary underline-offset-4 hover:underline">
+              فتح الموقع
+            </a>
+          </span>
         </header>
         {notice && (
           <p role="status" className="mb-4 rounded-md border border-border bg-accent p-3 text-sm">

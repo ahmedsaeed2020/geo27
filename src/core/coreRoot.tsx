@@ -105,6 +105,17 @@ export async function coreBeforeLoad(location: { pathname: string; href: string 
     if (location.pathname === "/login" || location.pathname.startsWith("/api/")) return;
     // Core + Enterprise + CRM build: Pro (accounting), HR, Construction and FSM are switched off and redirect to CRM home
     if (/^\/(digit-pro|digit-hr|digit-fsm|plugins\/digit_(pro|hr|construction|fsm))(\/|$)/.test(location.pathname)) throw redirect({ to: "/digit-crm/home" as "/" });
+    // DIGIT CRM uses the Supabase session (admin, or an active CRM sales/manager), not the admin-only DIGIT cookie.
+    if (/^\/digit-crm(\/|$)/.test(location.pathname)) {
+      if (typeof window === "undefined") return;
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) throw redirect({ to: "/auth" });
+      const { crmGate } = await import("@/lib/crm.functions");
+      const gate = await crmGate().catch(() => ({ ok: false as const }));
+      if (!gate.ok) throw redirect({ to: "/auth" });
+      return;
+    }
     if (typeof window !== "undefined" && isMarkedSignedIn()) return;
     const { signedIn } = await withNetworkRetry(() => getSiteSession());
     if (!signedIn) throw redirect({ to: "/login", search: { redirect: publicHref(location.href) } });

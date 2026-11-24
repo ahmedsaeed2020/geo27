@@ -3,10 +3,17 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 import type { Db } from './cms-access';
 import { quoteSchema,quoteTotals,activitySchema,dealSchema,leadEditSchema,settingsSchema,DEFAULT_STAGES } from './crm-schema';
-async function roleFor(db:Db){const {data,error}=await db.rpc('crm_role');if(error)throw new Error('CRM unavailable');if(data!=='admin'&&data!=='sales')throw new Error('Forbidden');return data;}
+async function roleFor(db:Db){const {data,error}=await db.rpc('crm_role');if(error)throw new Error('CRM unavailable');if(data!=='admin'&&data!=='manager'&&data!=='sales')throw new Error('Forbidden');return data;}
 async function adminOnly(db:Db){if(await roleFor(db)!=='admin')throw new Error('Forbidden');}
 function check(error:{message:string}|null){if(error)throw new Error(error.message);}
 export const crmIdentity=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{const {data,error}=await context.supabase.rpc('crm_role');check(error);const {data:siteAdmin}=await context.supabase.rpc('cms_access',{scope:'owner'});return {role:data,userId:context.userId,siteAdmin:!!siteAdmin};});
+/** /digit-crm gate: a signed-in admin, or an active CRM admin, manager or sales user. */
+export const crmGate=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const {data,error}=await context.supabase.rpc('crm_role');
+ if(error)return {ok:false as const,role:null,userId:context.userId};
+ const role=data==='admin'||data==='manager'||data==='sales'?data:null;
+ return {ok:role!==null,role,userId:context.userId};
+});
 export const crmWorkspace=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
  const role=await roleFor(context.supabase); const db=context.supabase;
  async function leads(){const all=[];for(let from=0;;from+=1000){const r=await db.from('leads').select('*').is('merged_into',null).order('created_at',{ascending:false}).order('id').range(from,from+999);check(r.error);all.push(...r.data??[]);if((r.data?.length??0)<1000)return all;}}

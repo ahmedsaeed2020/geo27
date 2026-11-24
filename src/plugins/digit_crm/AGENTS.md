@@ -1,4 +1,5 @@
 ## DIGIT CRM rules
+- On this site the CRM screens read and write public.leads, deals, activities, crm_users and crm_settings through the Supabase adapter (src/lib/crm-supabase-sync.ts); contacts, organisations, commissions, forecast and campaign spend have no table and stay empty.
 - Pipeline board, win funnel, salesperson day (queue, target ring, upcoming, bulk reschedule) and Customer 360 blocks read only the salesDeskData.ts read models over the existing wf0x engines and render through Enterprise kit pieces (StageBoard, QueueSplit, RemainingRing, FocusList, InvoiceStatus), so CRM computes no figure of its own and Pro, Construction and CRM share one look.
 - Working rules (inactivity days, finance roles) live in FCRM Settings custom fields read by salesDeskData.ts crmRules, and balances, aging and payment score render only when canSeeFinance passes, so one setting drives every CRM screen.
 - Receivable/payable read models live in src/lib/coreShared/receivables.ts (Pro re-exports them), so a customer's invoice states are computed once for Pro and CRM.
