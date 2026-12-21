@@ -107,7 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: ({ loaderData, matches }) => {
     if (isCorePath(matches[matches.length - 1]?.pathname ?? "/")) return coreHead();
     const branding = loaderData?.config.branding;
-    const icon = branding?.faviconUrl;
+    const landing = /^\/(?:en\/?|s\/?|e\/?|old\/?)?$/.test(matches[matches.length - 1]?.pathname ?? "/");
+    const icon = landing ? undefined : branding?.faviconUrl;
     return {
     meta: [
       { charSet: "utf-8" },
@@ -137,13 +138,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: 'stylesheet', href: v3Css },
       { rel: 'stylesheet', href: catalogCss },
       { rel: 'stylesheet', href: motionCss },
-      ...(icon
-        ? [{ rel: "icon", href: icon, type: "image/png" }, { rel: "apple-touch-icon", href: icon }]
-        : [
-            { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-            { rel: "icon", href: "/favicon.png", type: "image/png" },
-            { rel: "apple-touch-icon", href: "/favicon.png" },
-          ]),
+      ...(landing
+        ? [
+            { rel: "icon", href: "/geo-favicon.svg", type: "image/svg+xml" },
+            { rel: "icon", href: "/geo-favicon.png", type: "image/png" },
+            { rel: "apple-touch-icon", href: "/geo-apple-touch-icon.png" },
+          ]
+        : icon
+          ? [{ rel: "icon", href: icon, type: "image/png" }, { rel: "apple-touch-icon", href: icon }]
+          : [
+              { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+              { rel: "icon", href: "/favicon.png", type: "image/png" },
+              { rel: "apple-touch-icon", href: "/favicon.png" },
+            ]),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
