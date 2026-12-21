@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GeoInTime — من الحضور إلى القرار التشغيلي</title>
+<meta name="description" content="GeoInTime منصة تشغيل متكاملة لإدارة القوى العاملة تربط الحضور والمواقع والمهام والتغطية والطلبات والرواتب في سياق تشغيلي واحد." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#181725;--dk2:#201f30;--dk3:#111019;--gr:#11E497;--mint:#BDF8E3;--pn:#F2F3F7;--ink:#181725;--mu:#6F7080;--line:#DBDDE5;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--dk);color:#fff;font:16px/1.65 "Noto Sans Arabic",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+img{display:block}
+.w{width:min(1240px,calc(100% - 40px));margin:auto}
+.kicker{color:var(--gr);font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.green{color:var(--gr)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;border:0;border-radius:12px;padding:0 20px;background:var(--gr);color:var(--dk);font-weight:800;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #11e49740}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff30}
+.btn.ghost:hover{border-color:var(--gr);box-shadow:none}
+.arrow{display:inline-block;transition:transform .25s}.btn:hover .arrow{transform:translateX(-4px)}
+
+const S=[['مركز العمليات','a/ui-operations.webp'],['الخريطة التشغيلية','a/ui-map.webp'],['الموارد البشرية','a/ui-hr.webp'],['سجل الوقت','a/ui-time.webp'],['الموقع والحضور','a/ui-location.webp'],['الإضافي','a/ui-overtime.webp'],['الرواتب','a/ui-payroll.webp'],['المهام','a/ui-tasks.webp'],['إثبات التنفيذ','a/ui-evidence.webp'],['الموافقات','a/GIT-04-WEB-Approvals.jpg'],['حضور الموقع','a/GIT-03-WEB-Site-Attendance.jpg'],['قوالب الورديات','a/GIT-03-WEB-Shift-Templates.jpg']];
+$('marquee').innerHTML=[...S,...S].map(([t,src])=>`<figure class="shot" style="margin:0"><img src="${src}" alt="${t} — GeoInTime" loading="lazy"><span>${t}</span></figure>`).join('');
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@keyframes dash{to{stroke-dashoffset:-72}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.35}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:60;background:rgba(24,23,37,.86);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.navin{height:64px;display:flex;align-items:center;gap:28px}
+.navin .logo{height:30px}
+.navlinks{display:flex;gap:26px;font-size:14px;color:#d6d5e0;margin-inline-start:auto;margin-inline-end:auto}
+.navlinks a{position:relative;padding:6px 0}
+.navlinks a:after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--gr);transform:scaleX(0);transition:transform .3s var(--ease)}
+.navlinks a:hover{color:#fff}.navlinks a:hover:after{transform:scaleX(1)}
+.navin .btn{min-height:38px;padding:0 16px;font-size:14px;border-radius:9px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:radial-gradient(900px 600px at 15% 40%,#11e4970f,transparent 60%),var(--dk)}
+.heroGrid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center}
+.heroCopy h1{font-size:clamp(36px,4.6vw,60px);line-height:1.15;font-weight:900;margin:14px 0 14px;letter-spacing:-.02em}
+.heroCopy .sub{color:#cfcedb;font-size:18px;margin:0 0 26px}
+.heroActions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.heroNow{margin-top:30px;border-top:1px solid #ffffff14;padding-top:18px;max-width:440px}
+.heroNow small{color:#8d8c9b;font-weight:700}.heroNow b{display:block;font-size:17px;margin-top:2px;min-height:28px;transition:opacity .3s}
+
+.orbit{position:relative;width:100%;aspect-ratio:1/1;max-width:680px;margin-inline-start:auto}
+.orbit .track{position:absolute;inset:4%;border-radius:50%;border:1px solid #ffffff14}
+.orbit .track2{position:absolute;inset:12%;border-radius:50%;border:1px dashed #11e4972a;animation:spin 80s linear infinite}
+.stage{position:absolute;left:24%;top:22%;width:52%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:3px solid var(--gr);box-shadow:0 0 0 10px #11e49712,0 40px 100px #0009;background:var(--dk3)}
+.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s ease,transform 1.4s var(--ease)}
+.stage .ph.on{opacity:.9;transform:scale(1)}
+.stage .shade{position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,transparent 30%,rgba(17,16,25,.75) 100%);pointer-events:none}
+.stage svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route path{fill:none;stroke:var(--gr);stroke-width:3;stroke-dasharray:8 10;animation:dash 4s linear infinite;filter:drop-shadow(0 0 6px #11e497aa)}
+.route circle{fill:var(--gr)}.route .pl{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
+.stage .cap{position:absolute;right:9%;top:24%;font-weight:800;font-size:13px;line-height:1.5;text-shadow:0 2px 10px #000;max-width:46%;transition:opacity .4s}
+.stage .chipA,.stage .chipB{position:absolute;font-weight:900;font-size:14px;color:var(--gr);text-shadow:0 2px 10px #000;transition:opacity .4s}
+.stage .chipA{left:30%;top:44%}.stage .chipB{left:36%;bottom:20%}
+.device{position:absolute;left:12%;top:20%;width:23%;border-radius:18px;border:4px solid #0b0a12;background:#fff;overflow:hidden;box-shadow:0 20px 40px #000a;animation:float 5s ease-in-out infinite;z-index:3;transition:width .5s var(--ease),left .5s}
+.device img{width:100%;transition:opacity .4s}
+.device.desk{width:42%;left:6%;top:30%;border-radius:10px}
+.thumb{position:absolute;width:9.5%;aspect-ratio:1/1;border-radius:50%;padding:0;border:2px solid #ffffff2e;background:var(--dk2);transform:translate(50%,-50%);transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;z-index:4}
+.thumb img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(.3) brightness(.85);transition:filter .3s}
+.thumb .lbl{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#d8d7e2;transition:color .3s}
+.thumb:hover,.thumb.on{border-color:var(--gr);transform:translate(50%,-50%) scale(1.14);box-shadow:0 0 0 6px #11e49722}
+.thumb:hover img,.thumb.on img{filter:none}
+.thumb.on .lbl{color:var(--gr)}
+.thumb.on:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gr);animation:ring 1.6s ease-out infinite}
+.sat{position:absolute;width:17%;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--gr);overflow:hidden;padding:0;background:var(--dk3);transition:transform .35s var(--ease),box-shadow .3s;z-index:4}
+.sat img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.sat span{position:absolute;inset:auto 0 18% 0;text-align:center;font-weight:800;font-size:12.5px;line-height:1.35;text-shadow:0 2px 8px #000}
+.sat span b{display:block;color:var(--gr);font-size:15px}
+.sat:hover{transform:scale(1.06);box-shadow:0 0 0 8px #11e4971f}
+.sat1{left:2%;top:13%}.sat2{left:-3%;top:40%}.sat3{left:2%;top:67%}
+.dots{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff40;transition:.3s}.dots i.on{background:var(--gr);width:20px;border-radius:5px}
+
+/* CONVERSION */
+.conv{background:var(--dk);padding:40px 0 70px;overflow:hidden}
+.convBox{position:relative;background:#1b1a29;border-radius:28px;min-height:560px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden;border:1px solid #ffffff0f}
+.convTag{position:absolute;right:24px;top:20px;color:#a9a8b6;font-size:13px}
+.bigRing{position:relative;height:560px}
+.bigRing .ringO{position:absolute;right:-12%;top:50%;width:640px;aspect-ratio:1/1;transform:translateY(-50%);border-radius:50%;background:var(--gr);box-shadow:0 0 120px #11e49740}
+.bigRing .ringI{position:absolute;inset:44px;border-radius:50%;overflow:hidden;background:var(--dk)}
+.bigRing .ringI img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .6s,transform 1.2s var(--ease)}
+.bigRing .ringI:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,16,25,.92) 0%,rgba(17,16,25,.2) 55%,transparent)}
+.bigRing h2{position:absolute;right:18%;bottom:70px;z-index:3;font-size:clamp(28px,3vw,42px);line-height:1.3;margin:0;font-weight:900}
+.badge{position:absolute;z-index:4;width:116px;aspect-ratio:1/1;border-radius:50%;background:#fff;color:var(--dk);border:6px solid #2c2b3c;display:grid;place-items:center;text-align:center;font-weight:900;font-size:19px;box-shadow:0 18px 40px #0007;padding:0;transition:transform .3s var(--ease),border-color .3s}
+.badge svg{width:24px;height:24px;stroke:var(--gr);fill:none;stroke-width:2;display:block;margin:0 auto 2px}
+.badge:hover,.badge.on{transform:scale(1.08);border-color:var(--gr)}
+.b1{right:60%;top:12%}.b2{right:66%;top:40%}.b3{right:62%;top:68%}
+.form{position:relative;z-index:5;margin:40px 0 40px 40px;background:#fff;color:var(--ink);border-radius:22px;padding:30px;display:grid;gap:12px;box-shadow:0 30px 80px #0008}
+.form h3{margin:0 0 6px;font-size:26px;font-weight:900}
+.form input,.form textarea,.form select{width:100%;border:1px solid #d8dae2;border-radius:999px;min-height:46px;padding:0 18px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.form textarea{border-radius:18px;min-height:90px;padding:12px 18px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:0;border-color:var(--gr);box-shadow:0 0 0 4px #11e49726}
+.form .phone{display:flex;gap:8px;align-items:center}.form .phone svg{width:20px;flex:none;stroke:var(--gr);fill:none;stroke-width:2}
+.form .btn{justify-content:center;border-radius:999px;min-height:50px;font-size:16px}
+.form .mini{font-size:12px;color:#8a8995;text-align:center}
+.form .ok{display:none;background:#e9fcf4;color:#0b6e48;border-radius:14px;padding:12px;font-weight:700;text-align:center}
+.form.sent .ok{display:block}
+
+/* HR */
+.hr{background:#fff;color:var(--ink);padding:80px 0 70px;text-align:center}
+.hr h2,.ops h2{font-size:clamp(30px,3.6vw,46px);line-height:1.25;font-weight:900;margin:8px 0 10px}
+.hr .lead{color:var(--mu);margin:0 auto 30px;max-width:680px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:0 auto 34px}
+.tab{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;min-height:48px;padding:0 18px;font-weight:800;color:#3b3a48;transition:.3s var(--ease)}
+.tab span{color:#9a99a6;font-weight:700}
+.tab:hover{border-color:var(--gr)}
+.tab[aria-selected=true]{background:var(--gr);border-color:var(--gr);color:var(--dk)}.tab[aria-selected=true] span{color:var(--dk)}
+.hrStage{position:relative;max-width:900px;margin:auto;height:360px}
+.hrScr{position:absolute;left:50%;top:0;width:66%;transform:translateX(-50%);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px #1817252a;border:1px solid #e6e7ec;background:#fff;z-index:2;transition:opacity .4s,transform .5s var(--ease)}
+.hrScr img{width:100%}
+.hrScr.swap{opacity:0;margin-top:14px}
+.hrGhost{position:absolute;right:62%;top:18px;width:30%;opacity:.35;filter:blur(1px);border-radius:10px;overflow:hidden;border:1px solid #e6e7ec}
+.hrGhost img{width:100%}
+.hrPerson{position:absolute;left:4%;top:20px;width:150px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px #18172530;z-index:3}
+.hrPerson img{width:100%;height:100%;object-fit:cover}
+.hrArc{position:absolute;left:calc(4% - 16px);top:4px;width:182px;aspect-ratio:1/1;border-radius:50%;border:3px solid transparent;border-left-color:var(--gr);border-top-color:var(--gr);z-index:3;animation:spin 6s linear infinite}
+.chain{display:flex;justify-content:center;align-items:center;gap:0;margin-top:8px;direction:rtl}
+.chain .n{border:1.5px solid var(--gr);border-radius:999px;padding:6px 18px;font-weight:800;background:#fff;transition:.35s var(--ease)}
+.chain .n.on{background:var(--gr);transform:scale(1.08)}
+.chain .ln{width:70px;height:2px;background:var(--gr);position:relative}
+.chain .ln:after{content:"";position:absolute;left:-2px;top:-4px;border:5px solid transparent;border-right-color:var(--gr)}
+.hrNote{color:var(--mu);margin-top:18px;min-height:52px;max-width:640px;margin-inline:auto;transition:opacity .3s}
+
+/* OPS */
+.ops{background:var(--dk);padding:80px 0 0;text-align:center;position:relative}
+.ops .kicker{color:#8f8e9c}
+.opsTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px;margin:26px auto 40px}
+.opsTabs .tab{flex:0 0 220px;background:#232232;border-color:#ffffff12;color:#e0dfea}
+.opsTabs .tab span{color:#7f7e8c}
+.opsTabs .tab[aria-selected=true]{background:var(--gr);color:var(--dk)}
+.opsStage{position:relative;height:470px;border-radius:26px;overflow:hidden;text-align:right}
+.opsPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .6s,transform 1.4s var(--ease)}
+.opsStage:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent 30%,rgba(24,23,37,.92) 70%),linear-gradient(0deg,var(--dk),transparent 25%)}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.net path{fill:none;stroke:var(--gr);stroke-width:1.6;stroke-dasharray:5 7;opacity:.8;animation:dash 6s linear infinite}
+.net circle{fill:#0e3d2c;stroke:var(--gr);stroke-width:2}.net .pl{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.opsChip{position:absolute;right:18%;top:18%;z-index:3;background:#181725e6;border:1px solid #11e49766;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;animation:float 4.5s ease-in-out infinite}
+.opsChip i{width:18px;height:18px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 5px #ff5a5a33}
+.opsChip.okc i{background:var(--gr);box-shadow:0 0 0 5px #11e49733}
+.opsDesk{position:absolute;left:4%;top:12%;width:40%;z-index:4;border-radius:10px;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 30px 60px #000a;background:#fff;transition:opacity .4s}
+.opsDesk img{width:100%}
+.opsPhone{position:absolute;left:34%;top:28%;width:12%;z-index:5;border-radius:16px;overflow:hidden;border:4px solid #0b0a12;box-shadow:0 20px 40px #000b;background:#fff;animation:float 5s ease-in-out infinite}
+.opsPhone img{width:100%}
+.opsText{position:absolute;right:5%;bottom:12%;z-index:4;max-width:420px}
+.opsText h3{font-size:24px;margin:0 0 6px}.opsText p{color:#cfcedb;margin:0}
+.opsCta{position:relative;z-index:5;margin:-24px auto 0;display:inline-flex}
+.vline{position:relative;width:2px;height:80px;margin:24px auto 0;background:linear-gradient(var(--gr),#11e49700)}
+.vline:after{content:"";position:absolute;left:-5px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--gr);box-shadow:0 0 14px var(--gr)}
+
+/* FOOTER */
+footer{background:var(--dk3);padding:30px 0;color:#a9a8b6;border-top:1px solid #ffffff10}
+.fin{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.fin .logo{height:32px}
+.fin nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:22px;margin-inline-start:auto}
+.fin small{width:100%;display:flex;justify-content:space-between;color:#77768a;margin-top:10px;font-size:12px}
+
+
+/* SIGNAL WAVES — GeoInTime locator/BLE motif, repeated on every section */
+.wv{position:relative;isolation:isolate}
+.wv:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--wvo,.07);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%2311E497' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='110' cy='110' r='5' fill='%2311E497'/%3E%3Cpath d='M92 92a26 26 0 0 0 0 36M128 92a26 26 0 0 1 0 36'/%3E%3Cpath d='M78 78a46 46 0 0 0 0 64M142 78a46 46 0 0 1 0 64' opacity='.7'/%3E%3Cpath d='M64 64a66 66 0 0 0 0 92M156 64a66 66 0 0 1 0 92' opacity='.45'/%3E%3C/svg%3E");
+ background-size:220px 220px;-webkit-mask-image:radial-gradient(circle at var(--wvx,20%) var(--wvy,30%),#000 0,transparent 70%);mask-image:radial-gradient(circle at var(--wvx,20%) var(--wvy,30%),#000 0,transparent 70%);animation:wvDrift 40s linear infinite}
+@keyframes wvDrift{to{background-position:220px 220px}}
+.hr.wv{--wvo:.12;--wvx:85%;--wvy:20%}.conv.wv{--wvx:80%;--wvy:60%}.ops.wv{--wvx:15%;--wvy:40%}.shots.wv{--wvo:.1;--wvx:50%;--wvy:50%}
+.pulseWaves{position:absolute;pointer-events:none;border-radius:50%}
+.pulseWaves i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gr);opacity:0;animation:emit 3.6s ease-out infinite}
+.pulseWaves i:nth-child(2){animation-delay:1.2s}.pulseWaves i:nth-child(3){animation-delay:2.4s}
+@keyframes emit{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+.sig{display:inline-flex;gap:3px;align-items:flex-end;height:14px;margin-inline-end:8px;vertical-align:middle}
+.sig i{width:3px;background:var(--gr);border-radius:2px;animation:sigb 1.4s ease-in-out infinite}
+.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:9px;animation-delay:.15s}.sig i:nth-child(3){height:14px;animation-delay:.3s}
+@keyframes sigb{0%,100%{opacity:.35}50%{opacity:1}}
+/* REAL SCREENS STRIP */
+.shots{background:#fff;color:var(--ink);padding:10px 0 80px;overflow:hidden;text-align:center}
+.shots h3{font-size:clamp(22px,2.4vw,30px);margin:0 0 6px;font-weight:900}
+.shots p{color:var(--mu);margin:0 0 26px}
+.marquee{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.shot{width:340px;flex:none;border-radius:14px;overflow:hidden;border:1px solid #e3e4ea;box-shadow:0 18px 40px #1817251a;background:#fff;transition:transform .35s var(--ease)}
+.shot:hover{transform:translateY(-6px) scale(1.02)}
+.shot img{width:100%;height:210px;object-fit:cover;object-position:top}
+.shot span{display:block;padding:10px 14px;font-weight:800;font-size:14px;text-align:right}
+@keyframes mq{to{transform:translateX(50%)}}
+.floatShot{position:absolute;z-index:4;width:200px;border-radius:12px;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 20px 40px #000a;background:#fff;animation:float 6s ease-in-out infinite}
+.floatShot img{width:100%}
+.fs1{left:2%;bottom:6%;animation-delay:1s}
+@media(max-width:980px){.floatShot{display:none}.shot{width:260px}.shot img{height:160px}}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+ .heroGrid,.convBox{grid-template-columns:1fr}
+ .orbit{margin:20px auto 0}
+ .navlinks{display:none}
+ .bigRing{height:440px}.bigRing .ringO{width:480px;right:50%;transform:translate(50%,-50%)}
+ .b1{right:auto;left:4%;top:6%}.b2{right:auto;left:0;top:38%}.b3{right:auto;left:4%;top:70%}
+ .bigRing h2{right:22%}
+ .form{margin:0 16px 24px}
+ .tabs{grid-template-columns:1fr 1fr}
+ .opsTabs .tab{flex:1 1 44%}
+ .opsStage{height:560px}.opsDesk{width:70%;left:6%}.opsPhone{width:24%;left:62%}
+ .opsText{left:5%;right:5%;bottom:6%}
+ .hrStage{height:auto;padding-bottom:20px}.hrScr{position:relative;left:auto;transform:none;width:100%}.hrGhost,.hrArc{display:none}.hrPerson{width:96px;left:-6px;top:-20px}
+ .chain .ln{width:22px}
+}
+@media(max-width:560px){
+ body{overflow-x:hidden}.w{width:calc(100% - 28px)}
+ .bigRing .ringO{width:min(480px,118vw)}
+ .opsTabs .tab{flex:1 1 100%}
+ .tabs{grid-template-columns:1fr}
+
+ .thumb .lbl{display:none}.thumb{width:11%}
+ .sat{width:20%}.sat span{font-size:10px}.sat span b{font-size:12px}
+ .badge{width:84px;font-size:14px;border-width:4px}
+ .stage .cap,.stage .chipA,.stage .chipB,.sat span{display:none}
+ .bigRing h2{right:8%;bottom:40px;font-size:24px}
+ .chain .n{padding:4px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="w navin">
+  <a href="#top"><img class="logo" src="a/logo-on-dark.png" alt="GeoInTime"></a>
+  <div class="navlinks"><a href="#top">الحلول</a><a href="#ops">التشغيل</a><a href="#hr">الموارد البشرية</a><a href="#hr">كيف يعمل</a></div>
+  <a class="btn" href="#demo">اطلب عرضك</a>
+</div></nav>
+
+<!-- 01 HERO -->
+<section class="hero wv" id="top" style="--wvx:15%;--wvy:45%"><div class="w heroGrid">
+  <div class="heroCopy rv">
+    <div class="kicker"><span class="sig"><i></i><i></i><i></i></span>GEOINTIME / WORKFORCE OPERATIONS</div>
+    <h1>من حضور فريقك…<br>إلى <span class="green">رؤية أوضح</span> للعمل.</h1>
+    <p class="sub">الحضور بداية القصة. التشغيل هو الصورة الكاملة.</p>
+    <div class="heroActions">
+      <a class="btn" href="#demo"><span class="arrow">←</span> جرّب GeoInTime على مشكلة من شغلك</a>
+      <a class="btn ghost" href="#ops">▶ شاهد النظام</a>
+    </div>
+    <div class="heroNow" aria-live="polite"><small id="heroNowNum">01 / 10</small><b id="heroNowTitle"></b></div>
+  </div>
+  <div class="orbit rv d2" id="orbit">
+    <div class="track"></div><div class="track2"></div>
+    <div class="pulseWaves" style="left:18%;top:16%;width:64%;aspect-ratio:1/1"><i></i><i></i><i></i></div>
+    <div class="stage" id="stage">
+      <div id="stagePhotos"></div>
+      <div class="shade"></div>
+      <svg class="route" viewBox="0 0 400 400" aria-hidden="true"><path d="M300 110 C260 150 300 190 230 215 C170 236 150 270 200 300"/><circle cx="300" cy="110" r="7" class="pl"/><circle cx="230" cy="215" r="6"/><circle cx="200" cy="300" r="9" class="pl"/></svg>
+      <div class="cap" id="stageCap"></div>
+      <div class="chipA" id="chipA"></div><div class="chipB" id="chipB"></div>
+      <div class="device" id="device"><img id="deviceImg" src="" alt=""></div>
+    </div>
+    <div id="thumbs"></div>
+    <button class="sat sat1" data-go="4" aria-label="التشغيل والمواقع"><img src="a/sites-teams.webp" alt=""><span>التشغيل<br>والمواقع</span></button>
+    <button class="sat sat2" data-go="1" aria-label="العميل والقوى العاملة"><img src="a/field-team.webp" alt=""><span>العميل<br>والقوى العاملة</span></button>
+    <button class="sat sat3" data-go="5" aria-label="المهام والتنفيذ"><img src="a/tasks-execution.webp" alt=""><span><b>03</b>المهام<br>والتنفيذ</span></button>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+</div></section>
+
+<!-- 02 CONVERSION -->
+<section class="conv wv" id="demo"><div class="w">
+  <div class="convBox rv">
+    <div class="bigRing">
+      <div class="ringO"><div class="ringI"><img id="convImg" src="a/hr-manager.webp" alt="مكتب تشغيل يستخدم GeoInTime"></div></div>
+      <h2>جرّب المنصة على<br>مشكلة من شغلك.</h2>
+      <div class="floatShot fs1"><img src="a/ui-location.webp" alt="لقطة الموقع من GeoInTime"></div>
+      <button class="badge b1 on" data-c="تسجيل الحضور من المواقع" data-img="a/presence-site.webp"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>الحضور</span></button>
+      <button class="badge b2" data-c="متابعة المواقع والتغطية" data-img="a/sites-teams.webp"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg>المواقع</span></button>
+      <button class="badge b3" data-c="متابعة المهام والتوثيق" data-img="a/tasks-execution.webp"><span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>المهام</span></button>
+    </div>
+    <form class="form" id="leadForm" novalidate>
+      <h3>ابدأ طلب تجربتك</h3>
+      <input name="name" placeholder="الاسم الكامل" required autocomplete="name">
+      <div class="phone"><input name="phone" placeholder="رقم الجوال" inputmode="tel" required autocomplete="tel" dir="ltr" style="text-align:right"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+      <input name="company" placeholder="اسم الشركة" required autocomplete="organization">
+      <input name="role" placeholder="المسمى الوظيفي" autocomplete="organization-title">
+      <select name="challenge" id="challenge" aria-label="التحدي الأهم"></select>
+      <textarea name="note" placeholder="ما التحدي الأهم لفريقك؟"></textarea>
+      <button class="btn" type="submit">أرسل طلب التجربة عبر واتساب</button>
+      <div class="ok">تم حفظ طلبك. افتح واتساب وأرسل الرسالة لفريق GeoInTime.</div>
+      <div class="mini">نحفظ طلبك لدى فريق GeoInTime. رسالة واتساب لا تُرسل تلقائيًا؛ تراجعها وترسلها بنفسك.</div>
+    </form>
+  </div>
+</div></section>
+
+<!-- 03 HR -->
+<section class="hr wv" id="hr"><div class="w">
+  <div class="kicker rv"><span class="sig"><i></i><i></i><i></i></span>HR EXPERIENCE</div>
+  <h2 class="rv d1">كل ما يحتاجه HR…<br>في سياق واحد.</h2>
+  <p class="lead rv d1">من حضور كل فريق إلى قرار واحد. بيانات الموظفين والحضور والطلبات والمستندات في سياق مترابط.</p>
+  <div class="tabs rv d2" role="tablist" id="hrTabs"></div>
+  <div class="hrStage rv d2">
+    <div class="hrGhost"><img src="a/GIT-03-WEB-Shift-Templates.jpg" alt=""></div>
+    <div class="hrScr" id="hrScr"><img id="hrImg" src="" alt=""></div>
+    <div class="hrArc"></div>
+    <div class="hrPerson"><img id="hrPerson" src="a/decision-supervisor.webp" alt=""></div>
+  </div>
+  <div class="chain" id="hrChain"><span class="n">الموظف</span><span class="ln"></span><span class="n">الحضور</span><span class="ln"></span><span class="n">الطلب</span><span class="ln"></span><span class="n">الموافقة</span></div>
+  <p class="hrNote" id="hrNote"></p>
+</div></section>
+
+
+<!-- 03b REAL SCREENS -->
+<section class="shots wv" aria-label="شاشات حقيقية من GeoInTime">
+  <h3 class="rv">شاشات حقيقية… مش تصميمات.</h3>
+  <p class="rv d1">لقطات من النظام نفسه. مرّر عليها لتوقف الحركة.</p>
+  <div class="marquee" id="marquee"></div>
+</section>
+
+<!-- 04 OPS -->
+<section class="ops wv" id="ops"><div class="w">
+  <div class="kicker rv"><span class="sig"><i></i><i></i><i></i></span>OPERATIONS EXPERIENCE</div>
+  <h2 class="rv d1">اعرف ماذا يحدث في مواقعك…<br><span class="green">قبل ما تتحول المشكلة إلى شكوى.</span></h2>
+  <div class="opsTabs rv d2" role="tablist" id="opsTabs"></div>
+  <div class="opsStage rv d2">
+    <img class="opsPhoto" id="opsPhoto" src="a/warehouse-team.webp" alt="">
+    <svg class="net" viewBox="0 0 1200 470" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M1100 60 L960 150 L1040 260 L900 330 L760 420"/><path d="M960 150 L820 110 L700 190"/><path d="M1040 260 L1150 330"/>
+      <circle cx="1100" cy="60" r="8" class="pl"/><circle cx="960" cy="150" r="7"/><circle cx="1040" cy="260" r="8" class="pl"/><circle cx="900" cy="330" r="7"/><circle cx="820" cy="110" r="6"/><circle cx="1150" cy="330" r="6" class="pl"/>
+    </svg>
+    <div class="opsChip" id="opsChip"><i></i><span id="opsChipT"></span></div>
+    <div class="opsDesk"><img id="opsDesk" src="" alt=""></div>
+    <div class="opsPhone"><img id="opsPhone" src="a/GIT-05-MOBILE-Clock-In-State.jpg" alt=""></div>
+    <div class="opsText"><h3 id="opsT"></h3><p id="opsB"></p></div>
+  </div>
+  <a class="btn opsCta" href="#demo"><span class="arrow">←</span> شاهد GeoInTime على عملياتك</a>
+  <div class="vline"></div>
+</div></section>
+
+<footer><div class="w fin">
+  <img class="logo" src="a/logo-on-dark.png" alt="GeoInTime">
+  <nav><a href="#top">الحلول</a><a href="#ops">التشغيل</a><a href="#hr">الموارد البشرية</a><a href="https://wa.me/966595051150">تواصل معنا</a></nav>
+  <small><span>منصة متكاملة لإدارة عمليات القوى العاملة</span><span>© 2026 GeoInTime · geointime.com</span></small>
+</div></footer>
+
+<script>
+const P=[
+ {n:'01',tab:'نقطة العمل',title:'قريب من الموقع… مو يعني عند نقطة العمل.',a:'قريب من الموقع',b:'تم التحقق',photo:'a/presence-site.webp',screen:'a/GIT-05-MOBILE-Clock-In-State.jpg',phone:1},
+ {n:'02',tab:'حضور الفرق',title:'عندك فريق بدون جوالات؟ حضور الفريق ما يتوقف.',a:'المشرف',b:'الفريق',photo:'a/field-team.webp',screen:'a/GIT-03-WEB-Site-Attendance.jpg'},
+ {n:'03',tab:'رؤية الموارد',title:'كم شاشة تحتاج عشان تعرف وضع الموظفين؟',a:'بيانات متفرقة',b:'رؤية أوضح',photo:'a/hr-manager.webp',screen:'a/GIT-00-WEB-Home-Dashboard.jpg'},
+ {n:'04',tab:'جاهزية الرواتب',title:'كل آخر شهر… تجمع بيانات الرواتب من كم مكان؟',a:'حضور + طلبات',b:'جاهز للمراجعة',photo:'a/decision-supervisor.webp',screen:'a/GIT-04-WEB-Time-Records.jpg'},
+ {n:'05',tab:'تغطية المواقع',title:'الجدول كامل… بس الموقع متغطّي؟',a:'الجدول',b:'الفجوة',photo:'a/sites-teams.webp',screen:'a/GIT-03-WEB-Site-Attendance.jpg'},
+ {n:'06',tab:'إثبات العمل',title:'المهمة اتقفلت… بس وين تفاصيل التنفيذ؟',a:'تنفيذ',b:'دليل',photo:'a/tasks-execution.webp',screen:'a/GIT-02-MOBILE-Task-Checklist.jpg',phone:1},
+ {n:'07',tab:'مخاطر التشغيل',title:'العميل هو اللي يبلغك إن عندك مشكلة؟',a:'موقع حرج',b:'استثناء مفتوح',photo:'a/warehouse-team.webp',screen:'a/ui-operations.webp'},
+ {n:'08',tab:'خريطة المواقع',title:'عندك مواقع كثير… عارف وين تحتاج تتدخل؟',a:'كل المواقع',b:'يحتاج تدخل',photo:'a/site-walk.webp',screen:'a/ui-map.webp'},
+ {n:'09',tab:'الطلبات والموافقات',title:'وافقت على إجازة… شايف أثرها على الشفت؟',a:'طلب معتمد',b:'أثر على الشفت',photo:'a/arrival.webp',screen:'a/GIT-04-WEB-Approvals.jpg'},
+ {n:'10',tab:'Employee 360',title:'بيانات الموظف وعقوده وشهاداته… موجودة في كم ملف؟',a:'وثائق',b:'Employee 360',photo:'a/band-evidence.webp',screen:'a/ui-hr.webp'}
+];
+const $=id=>document.getElementById(id);
+/* hero orbit */
+const photos=$('stagePhotos'),thumbs=$('thumbs');
+photos.innerHTML=P.map((p,i)=>`<img class="ph" src="${p.photo}" alt="${p.title}" ${i?'loading="lazy"':''}>`).join('');
+thumbs.innerHTML=P.map((p,i)=>{const t=-68+i*(136/(P.length-1)),r=46,rad=t*Math.PI/180;const x=50+r*Math.cos(rad),y=50+r*Math.sin(rad);return `<button class="thumb" style="right:${(100-x).toFixed(2)}%;top:${y.toFixed(2)}%" data-i="${i}" aria-label="${p.tab}"><img src="${p.photo}" alt="" loading="lazy"><span class="lbl">${p.tab}</span></button>`}).join('');
+let cur=-1,timer;
+function show(i){if(i===cur)return;cur=i;const p=P[i];
+ [...photos.children].forEach((im,j)=>im.classList.toggle('on',j===i));
+ [...thumbs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('stageCap').textContent=p.title;$('chipA').textContent=p.a;$('chipB').textContent=p.b;
+ const d=$('device');d.classList.toggle('desk',!p.phone);$('deviceImg').src=p.screen;$('deviceImg').alt='لقطة من GeoInTime: '+p.tab;
+ $('heroNowNum').textContent=p.n+' / 10';$('heroNowTitle').textContent=p.title;
+ [...$('dots').children].forEach((d,j)=>d.classList.toggle('on',j===Math.floor(i/2.5)));
+ $('challenge').value=String(i);}
+function auto(){clearInterval(timer);timer=setInterval(()=>show((cur+1)%P.length),4200)}
+thumbs.addEventListener('mouseover',e=>{const b=e.target.closest('.thumb');if(b){show(+b.dataset.i);clearInterval(timer)}});
+thumbs.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)show(+b.dataset.i)});
+$('orbit').addEventListener('mouseleave',auto);
+document.querySelectorAll('.sat').forEach(s=>{s.addEventListener('mouseenter',()=>{show(+s.dataset.go);clearInterval(timer)});s.addEventListener('click',()=>show(+s.dataset.go))});
+/* form */
+$('challenge').innerHTML=P.map((p,i)=>`<option value="${i}">${p.tab} — ${p.title}</option>`).join('');
+show(0);auto();
+document.querySelectorAll('.badge').forEach(b=>b.addEventListener('mouseenter',()=>{document.querySelectorAll('.badge').forEach(x=>x.classList.toggle('on',x===b));$('convImg').src=b.dataset.img}));
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const el of f.querySelectorAll('[required]')){if(!el.value.trim()){el.focus();el.style.borderColor='#ff5a5a';return}}
+ /* PRODUCTION: call submitLead({name,phone,company,role,challenge,note,page_path}) first; only on success build WhatsApp. */
+ const msg=`مرحبًا GeoInTime، أنا ${f.name.value} من ${f.company.value}.\nالتحدي: ${P[+f.challenge.value].tab}\n${f.note.value}`;
+ f.classList.add('sent');window.open('https://wa.me/966595051150?text='+encodeURIComponent(msg),'_blank','noopener')});
+/* HR */
+const H=[{t:'الحضور',img:'a/GIT-03-WEB-Site-Attendance.jpg',p:'a/presence-site.webp',on:1,note:'حضور كل موقع وكل وردية في سجل واحد قابل للمراجعة، بطرق تسجيل مناسبة لطبيعة الموقع.'},
+ {t:'الطلبات والموافقات',img:'a/GIT-04-WEB-Approvals.jpg',p:'a/decision-supervisor.webp',on:3,note:'راجع الطلب ومساره، وشاهد ما يرتبط بالحضور والجدول قبل الموافقة.'},
+ {t:'Employee 360',img:'a/ui-hr.webp',p:'a/hr-manager.webp',on:0,note:'ملف موظف موحد: البيانات، العقود، المؤهلات، الصلاحيات، والربط بالفرق والمواقع.'},
+ {t:'جاهزية الرواتب',img:'a/GIT-04-WEB-Time-Records.jpg',p:'a/arrival.webp',on:2,note:'الحضور والطلبات والاستثناءات في مدخلات قابلة للمراجعة قبل التصدير.'}];
+$('hrTabs').innerHTML=H.map((h,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">${h.t}<span>0${i+1}</span></button>`).join('');
+function hr(i){const h=H[i];[...$('hrTabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const s=$('hrScr');s.classList.add('swap');setTimeout(()=>{$('hrImg').src=h.img;$('hrImg').alt=h.t;$('hrPerson').src=h.p;s.classList.remove('swap')},220);$('hrNote').textContent=h.note;const ns=[...$('hrChain').querySelectorAll('.n')];ns.forEach((n,j)=>n.classList.toggle('on',j===h.on))}
+$('hrTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)hr(+b.dataset.i)});hr(0);
+/* OPS */
+const O=[{t:'المواقع',desk:'a/GIT-00-WEB-Home-Dashboard.jpg',ph:'a/GIT-05-MOBILE-Clock-In-State.jpg',photo:'a/site-walk.webp',chip:'موقع يحتاج تدخل',bad:1,h:'كل المواقع في صورة واحدة',b:'حالة كل موقع ووجود القوى العاملة وما يرتبط به من مهام.'},
+ {t:'التغطية',desk:'a/GIT-03-WEB-Site-Attendance.jpg',ph:'a/GIT-05-MOBILE-Clock-In-State.jpg',photo:'a/warehouse-team.webp',chip:'فجوة تغطية',bad:1,h:'المطلوب، المجدول، والحاضر',b:'فجوات التغطية تظهر قبل الشكوى، والقرار يبقى للمشرف.'},
+ {t:'المهام',desk:'a/ui-tasks.webp',ph:'a/GIT-02-MOBILE-Task-Checklist.jpg',photo:'a/tasks-execution.webp',chip:'مهمة مفتوحة',bad:1,h:'التكليف والتنفيذ',b:'المهمة مربوطة بالموقع والمسؤول والوقت.'},
+ {t:'إثبات التنفيذ',desk:'a/ui-evidence.webp',ph:'a/GIT-02-MOBILE-Task-Checklist.jpg',photo:'a/field-team.webp',chip:'دليل التنفيذ مرفق',bad:0,h:'من «تم» إلى دليل',b:'حالة التنفيذ والتاريخ والأدلة المتاحة حسب الإعداد.'},
+ {t:'الخريطة التشغيلية',desk:'a/ui-map.webp',ph:'a/GIT-05-MOBILE-Clock-In-State.jpg',photo:'a/sites-teams.webp',chip:'3 مواقع تحتاج متابعة',bad:1,h:'رؤية جغرافية للتشغيل',b:'من الخريطة إلى تفاصيل الموقع بضغطة.'}];
+$('opsTabs').innerHTML=O.map((o,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===1}">${o.t}<span>0${i+1}</span></button>`).join('');
+function ops(i){const o=O[i];[...$('opsTabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('opsDesk').src=o.desk;$('opsDesk').alt=o.t;$('opsPhone').src=o.ph;$('opsPhoto').src=o.photo;$('opsChipT').textContent=o.chip;$('opsChip').classList.toggle('okc',!o.bad);$('opsT').textContent=o.h;$('opsB').textContent=o.b}
+$('opsTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)ops(+b.dataset.i)});ops(1);
+
+const S=[['مركز العمليات','a/ui-operations.webp'],['الخريطة التشغيلية','a/ui-map.webp'],['الموارد البشرية','a/ui-hr.webp'],['سجل الوقت','a/ui-time.webp'],['الموقع والحضور','a/ui-location.webp'],['الإضافي','a/ui-overtime.webp'],['الرواتب','a/ui-payroll.webp'],['المهام','a/ui-tasks.webp'],['إثبات التنفيذ','a/ui-evidence.webp'],['الموافقات','a/GIT-04-WEB-Approvals.jpg'],['حضور الموقع','a/GIT-03-WEB-Site-Attendance.jpg'],['قوالب الورديات','a/GIT-03-WEB-Shift-Templates.jpg']];
+$('marquee').innerHTML=[...S,...S].map(([t,src])=>`<figure class="shot" style="margin:0"><img src="${src}" alt="${t} — GeoInTime" loading="lazy"><span>${t}</span></figure>`).join('');
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
