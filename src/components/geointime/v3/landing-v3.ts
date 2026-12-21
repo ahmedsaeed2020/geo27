@@ -1,3 +1,4 @@
+import logoNav from "@/assets/geointime/v3/logo.png";
 import logoOnDark from "@/assets/geointime/v3/logo-on-dark.png";
 import presenceSite from "@/assets/geointime/v3/presence-site.webp";
 import fieldTeam from "@/assets/geointime/v3/field-team.webp";
@@ -26,7 +27,9 @@ import gitApprovals from "@/assets/geointime/v3/GIT-04-WEB-Approvals.jpg";
 import gitTime from "@/assets/geointime/v3/GIT-04-WEB-Time-Records.jpg";
 import gitClock from "@/assets/geointime/v3/GIT-05-MOBILE-Clock-In-State.jpg";
 
-export const V3_LOGO = { src: logoOnDark, width: 2048, height: 615 };
+export const V3_LOGO_NAV = { src: logoNav, width: 973, height: 335 };
+export const V3_LOGO_DARK = { src: logoOnDark, width: 2048, height: 615 };
+export const V3_LOGO = V3_LOGO_DARK;
 
 export type V3Photo = { src: string; width: number; height: number };
 
@@ -261,11 +264,17 @@ export const CONV_BADGES = [
   { label: "المهام", img: V3_PHOTOS.tasksExecution },
 ] as const;
 
-export function thumbStyle(index: number, total = P.length) {
-  const t = -68 + index * (136 / (total - 1));
-  const r = 46;
-  const rad = (t * Math.PI) / 180;
-  const x = 50 + r * Math.cos(rad);
-  const y = 50 + r * Math.sin(rad);
-  return { right: `${(100 - x).toFixed(2)}%`, top: `${y.toFixed(2)}%` };
+export const HERO_DUR = 5200;
+export const HERO_RX = 410;
+export const HERO_RY = 262;
+const HERO_ANGS = [-50, -25, 0, 25, 50];
+
+export function heroThumbPos(index: number) {
+  const right = index < 5;
+  const a = (HERO_ANGS[index % 5]! * Math.PI) / 180;
+  return {
+    dx: (right ? 1 : -1) * HERO_RX * Math.cos(a),
+    dy: HERO_RY * Math.sin(a),
+    right,
+  };
 }

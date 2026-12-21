@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { GEO_WHATSAPP } from "@/content/geointime";
-import { P, V3_LOGO } from "./landing-v3";
+import { V3_LOGO_DARK, V3_LOGO_NAV } from "./landing-v3";
 import HeroOrbit from "./HeroOrbit";
 import ConversionRing from "./ConversionRing";
 import HrExperience from "./HrExperience";
@@ -22,7 +22,6 @@ function Sig() {
 export default function GeoLandingV3() {
   const root = useRef<HTMLDivElement>(null);
   const [scenario, setScenario] = useState(0);
-  const item = P[scenario]!;
 
   useEffect(() => {
     const nodes = root.current?.querySelectorAll(".rv");
@@ -61,9 +60,9 @@ export default function GeoLandingV3() {
           <a href="#top" onClick={jump("top")}>
             <img
               className="logo"
-              src={V3_LOGO.src}
-              width={V3_LOGO.width}
-              height={V3_LOGO.height}
+              src={V3_LOGO_NAV.src}
+              width={V3_LOGO_NAV.width}
+              height={V3_LOGO_NAV.height}
               alt="GeoInTime"
             />
           </a>
@@ -90,31 +89,31 @@ export default function GeoLandingV3() {
       <section
         className="hero wv"
         id="top"
-        style={{ ["--wvx" as string]: "15%", ["--wvy" as string]: "45%" }}
+        style={{
+          ["--wvo" as string]: ".09",
+          ["--wvx" as string]: "50%",
+          ["--wvy" as string]: "62%",
+        }}
       >
-        <div className="w heroGrid">
-          <div className="heroCopy rv">
+        <div className="w">
+          <div className="heroHead rv">
             <div className="kicker">
               <Sig />
-              GEOINTIME / WORKFORCE OPERATIONS
+              منصة GeoInTime لإدارة القوى العاملة والتشغيل
             </div>
             <h1>
               من حضور فريقك…
               <br />
-              إلى <span className="green">رؤية أوضح</span> للعمل.
+              إلى رؤية <span className="hl">أوضح</span> للعمل.
             </h1>
             <p className="sub">الحضور بداية القصة. التشغيل هو الصورة الكاملة.</p>
-            <div className="heroActions">
+            <div className="heroCtas">
               <a className="btn" href="#demo" onClick={jump("demo")}>
                 <span className="arrow">←</span> جرّب GeoInTime على مشكلة من شغلك
               </a>
-              <a className="btn ghost" href="#ops" onClick={jump("ops")}>
-                ▶ شاهد النظام
+              <a className="btn line" href="#ops" onClick={jump("ops")}>
+                شاهد النظام من الداخل
               </a>
-            </div>
-            <div className="heroNow" aria-live="polite">
-              <small id="heroNowNum">{item.n} / 10</small>
-              <b id="heroNowTitle">{item.title}</b>
             </div>
           </div>
           <HeroOrbit index={scenario} onIndex={setScenario} />
@@ -130,9 +129,9 @@ export default function GeoLandingV3() {
         <div className="w fin">
           <img
             className="logo"
-            src={V3_LOGO.src}
-            width={V3_LOGO.width}
-            height={V3_LOGO.height}
+            src={V3_LOGO_DARK.src}
+            width={V3_LOGO_DARK.width}
+            height={V3_LOGO_DARK.height}
             alt="GeoInTime"
           />
           <nav>

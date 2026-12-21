@@ -10,6 +10,13 @@ This file says how to rebuild that page inside geo27 (TanStack Start + React). C
 - Real screenshots only (`GIT-*.jpg`, `ui-*.webp`). Never fake UI.
 - Every animation must stop under `prefers-reduced-motion: reduce`. No layout shift; images get width/height.
 
+## Brand rules (from the GeoInTime art-director skill — non-negotiable)
+- Spring Green `#11E497` is FLAT: no glow, no green shadows, no gradients, no neon. Shadows are neutral (`#181725` at low alpha).
+- Dark Daisy `#181725` for dark sections; White / `#F2F3F7` for light ones. No amber/yellow/orange graphics, no `#F4F4F4`.
+- Every circle must mean something: portal, orbit, dot-vs-fence, or stacked circles behind a person. No random mint bubbles.
+- Real product screens only. Real people photos only. Hero is LIGHT. Nav is white over the light hero, with `logo.png` (dark wordmark).
+- Signal-wave motif (tiled arcs + concentric rings) appears faintly in every section.
+
 ## 1. Routes
 | Route | Before | After |
 |---|---|---|
@@ -37,11 +44,15 @@ Copy the exact SVG data-URI from the prototype.
 
 ## 5. Sections (top → bottom)
 1. **Nav** sticky dark blur. Logo (logo-on-dark) · links الحلول/التشغيل/الموارد البشرية/كيف يعمل (anchor scroll) · CTA «اطلب عرضك» → `#demo`.
-2. **Hero orbit** (`#top`): copy right, orbit left.
-   - Centre stage circle (green 3px border) with 10 stacked photos crossfading (`.ph.on`), animated dashed route SVG, caption + 2 chips, floating device (phone for scenarios 01 & 06, desktop otherwise) showing that scenario's real screen.
-   - 10 thumbnails on an arc (−68° → +68°, radius 46%) with labels; hover/focus/click selects; active has pulsing ring. Auto-advance every 4.2s, paused while pointer is inside the orbit, resumes on leave.
-   - 3 satellites (sites-teams / field-team / tasks-execution) jump to scenarios 05 / 02 / 06.
-   - Under CTAs: live "NN / 10" + title (aria-live polite). Keyboard: thumbs are buttons, arrow keys move selection.
+2. **Hero — LIGHT portal + balanced orbit** (`#top`, background `#F2F3F7` + dot grid + signal-wave tiles + 4 concentric rings):
+   - Centred head: kicker with signal bars · H1 «من حضور فريقك… إلى رؤية أوضح للعمل.» (أوضح green with an underline that draws in) · sub line · 2 CTAs (green «جرّب GeoInTime على مشكلة من شغلك» → `#demo`, white «شاهد النظام من الداخل» → `#ops`).
+   - **Portal**: 470px circle, 12px flat green rim, stacked circles behind it (pale mint disc 540px + half green ring 600px rotating slowly). Inside: the active scenario photo, revealed with a circular clip-path opening from the side of the hovered thumb, slow zoom; dark bottom veil (0.92 → 0.05) so text is always readable.
+   - **Text inside the portal**: lower half, right side: «NN / 10» (green), title (white 21px bold), 2 chips (outline + green). Staggered reveal on every change.
+   - **Device**: sits low on the LEFT edge of the portal, half outside it. Phone (118px) for scenarios 01 & 06; laptop (215px, thicker bottom bezel) for the rest. Fades/swaps with the scenario, floats.
+   - **10 thumbs, 5 right + 5 left**, evenly spaced on an ellipse (RX 410px, RY 262px, angles −50/−25/0/25/50). Labels face OUTWARD (number small above name). Dotted ellipse track with 2 green dots travelling on it (SVG animateMotion 16s). Active thumb: progress ring that fills during the autoplay interval (5.2s) + dashed green connector line to the portal.
+   - Hover/focus a thumb = show it and hold; leave the orbit = resume autoplay. Arrow keys move between thumbs. Footer controls: previous · NN/10 · pause/play · next.
+   - Subtle parallax on pointer move (portal −10px, device +14px). All off under reduced motion.
+   - Mobile (<760px): portal full-width, device top-left inside, thumbs become a horizontal snap row under the portal.
 3. **Conversion ring** (`#demo`): big green ring with photo inside + headline «جرّب المنصة على مشكلة من شغلك.» · 3 white badges الحضور/المواقع/المهام (hover swaps ring photo) · floating real screen `ui-location` · **form card**.
    - **The form MUST reuse the existing lead pipeline**: render `GeoLeadForm` logic (or refactor it into a hook) so submit calls `submitLead` exactly as today (same validation, market phone rules from path `/s`=sa `/e`=eg, consent checkbox, honeypot, attribution/UTM). Only after a successful save open the visitor-sent WhatsApp link. Restyle only (rounded pill inputs, green submit «أرسل طلب التجربة عبر واتساب»).
    - Fields in the design: الاسم الكامل، رقم الجوال، اسم الشركة، المسمى الوظيفي، التحدي (select of the 10 scenarios, synced with the hero selection), ملاحظة. Keep the consent checkbox from the current form.
