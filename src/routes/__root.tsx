@@ -167,7 +167,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>{children}<Scripts /></body>
     </html>
   );
-  const landing = useRouterState({ select: state => /^\/(?:en\/?)?$/.test(state.location.pathname) });
+  const landing = useRouterState({ select: state => /^\/(?:en\/?|s\/?|e\/?|old\/?)?$/.test(state.location.pathname) });
   const english = useRouterState({ select: state => /^\/en(?:\/|$)/.test(state.location.pathname) });
   // The product family's motion identity is server-rendered so first-fold choreography runs on first paint.
   const identity = useRouterState({ select: state => motionIdentity(state.location.pathname) });
@@ -225,7 +225,7 @@ function SiteRoot() {
   const { queryClient } = Route.useRouteContext();
   const site = Route.useLoaderData()!;
   const privateArea = useRouterState({ select: s => /^\/(admin|auth)(\/|$)/.test(s.location.pathname) });
-  const landing = useRouterState({ select: s => /^\/(?:en\/?)?$/.test(s.location.pathname) });
+  const landing = useRouterState({ select: s => /^\/(?:en\/?|s\/?|e\/?|old\/?)?$/.test(s.location.pathname) });
   const draft = useSettingsDraft();
   const campaignLocation = useRouterState({ select: s => s.location.href });
   useEffect(() => { if (!privateArea) captureAttribution(); }, [campaignLocation, privateArea]);

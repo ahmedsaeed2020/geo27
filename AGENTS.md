@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- GeoInTime landing (/ and /en) is GeoLanding plus GeoScenarios/GeoRequest/GeoExperience in src/components/geointime, copy in src/content/geointime.ts (owner V5 content on the owner's design), media pointers in geo-media.ts and styles scoped under .geo-page in src/geointime.css; GeoLeadForm saves through submitLead (admin/CRM capture) and only then offers a visitor-sent WhatsApp message, screens are only the authentic captures from the V5 file and people only the GeoInTime atlas characters, and legacy DIGIT pages/admin stay unlinked.
+- GeoInTime landing (/ , /s, /e) is GeoLandingV3 in src/components/geointime/v3, copy in landing-v3.ts from design/landing-v3, images in src/assets/geointime/v3 and styles scoped under .geo-v3 in src/geointime-v3.css; the previous Arabic landing stays at /old (noindex) and /en still uses GeoLanding plus GeoScenarios/GeoRequest/GeoExperience. GeoLeadForm and GeoLeadFormV3 save through submitLead (admin/CRM capture) and only then offer a visitor-sent WhatsApp message, screens are only authentic GeoInTime captures, and legacy DIGIT pages/admin stay unlinked.
 
 - Render imported Elementor package pages through one shared React renderer with extracted content and scoped CSS so both pages preserve their source layout without WordPress dependencies.
 - Keep published preview metadata alongside extracted package content and implement motion in the shared renderer so both packages retain their original interactive layout without loading WordPress scripts.

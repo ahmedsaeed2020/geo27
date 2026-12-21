@@ -36,6 +36,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ModulesRouteImport } from './routes/modules'
 import { Route as MySpaceRouteImport } from './routes/my-space'
+import { Route as OldRouteImport } from './routes/old'
 import { Route as PartnershipRouteImport } from './routes/partnership'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrintviewRouteImport } from './routes/printview'
@@ -456,6 +457,11 @@ const ModulesRoute = ModulesRouteImport.update({
 const MySpaceRoute = MySpaceRouteImport.update({
   id: '/my-space',
   path: '/my-space',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OldRoute = OldRouteImport.update({
+  id: '/old',
+  path: '/old',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnershipRoute = PartnershipRouteImport.update({
@@ -1958,6 +1964,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/modules': typeof ModulesRouteWithChildren
   '/my-space': typeof MySpaceRoute
+  '/old': typeof OldRoute
   '/partnership': typeof PartnershipRoute
   '/pricing': typeof PricingRoute
   '/printview': typeof PrintviewRoute
@@ -2269,6 +2276,7 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute
   '/login': typeof LoginRoute
   '/my-space': typeof MySpaceRoute
+  '/old': typeof OldRoute
   '/partnership': typeof PartnershipRoute
   '/pricing': typeof PricingRoute
   '/printview': typeof PrintviewRoute
@@ -2581,6 +2589,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/modules': typeof ModulesRouteWithChildren
   '/my-space': typeof MySpaceRoute
+  '/old': typeof OldRoute
   '/partnership': typeof PartnershipRoute
   '/pricing': typeof PricingRoute
   '/printview': typeof PrintviewRoute
@@ -2898,6 +2907,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/modules'
     | '/my-space'
+    | '/old'
     | '/partnership'
     | '/pricing'
     | '/printview'
@@ -3209,6 +3219,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/login'
     | '/my-space'
+    | '/old'
     | '/partnership'
     | '/pricing'
     | '/printview'
@@ -3520,6 +3531,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/modules'
     | '/my-space'
+    | '/old'
     | '/partnership'
     | '/pricing'
     | '/printview'
@@ -3837,6 +3849,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ModulesRoute: typeof ModulesRouteWithChildren
   MySpaceRoute: typeof MySpaceRoute
+  OldRoute: typeof OldRoute
   PartnershipRoute: typeof PartnershipRoute
   PricingRoute: typeof PricingRoute
   PrintviewRoute: typeof PrintviewRoute
@@ -4174,6 +4187,13 @@ declare module '@tanstack/react-router' {
       path: '/my-space'
       fullPath: '/my-space'
       preLoaderRoute: typeof MySpaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/old': {
+      id: '/old'
+      path: '/old'
+      fullPath: '/old'
+      preLoaderRoute: typeof OldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partnership': {
@@ -6633,6 +6653,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ModulesRoute: ModulesRouteWithChildren,
   MySpaceRoute: MySpaceRoute,
+  OldRoute: OldRoute,
   PartnershipRoute: PartnershipRoute,
   PricingRoute: PricingRoute,
   PrintviewRoute: PrintviewRoute,
